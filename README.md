@@ -19,9 +19,10 @@
 </p>
 
 The service desk taught me that a failure people can see is easier to fix than
-one that stays hidden. I build AI automation and cloud tooling on that idea:
-agents draft and test the work, and nothing goes out under my name until I
-approve it.
+one that stays hidden. I build AI automation and cloud tooling on that idea.
+I designed and run the multi-agent system I work with: I set the scope, decide
+what it can touch, and review and sign off on everything that goes out under
+my name.
 
 ## Upstream contributions
 
@@ -89,16 +90,17 @@ that refuse risky Dockerfiles before they build.
 </details>
 
 <details>
-<summary><b>The system I run</b></summary>
+<summary><b>The system I built</b></summary>
 <br>
 
-A lead orchestrator with specialist roles, running on Claude Code and Copilot
-CLI, among other tools. The operating model borrows from IT service management.
+I designed and built this system: a lead orchestrator with specialist roles,
+running on Claude Code and Copilot CLI, among other tools. I modeled its
+operating rules on IT service management.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/system-dark.svg">
-    <img src="assets/system-light.svg" alt="Flow diagram: a human in the lead briefs a personal agent, which briefs a lead orchestrator. The orchestrator hands work to specialist roles (build and test, security review, reproduction, product and content). Results come back through the orchestrator to the personal agent, which presents them for approval; approved work goes back to the specialists to finish." width="880">
+    <img src="assets/system-light.svg" alt="Flow diagram: I brief a personal agent, which briefs a lead orchestrator. The orchestrator hands work to specialist roles (build and test, security review, reproduction, product and content). Results come back through the orchestrator to the personal agent, which presents them for approval; approved work goes back to the specialists to finish." width="880">
   </picture>
 </p>
 
