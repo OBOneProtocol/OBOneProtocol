@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <b>Open to</b> AI automation, cloud security and technical support roles · Los Angeles / Long Beach area or remote<br><br>
+  <b>Open to</b> AI automation, cloud and technical support roles · Los Angeles / Long Beach area or remote<br><br>
   <a href="https://oboneprotocol.github.io"><img src="https://img.shields.io/badge/Portfolio-0d1117?style=flat&logo=githubpages&logoColor=white" height="20" alt="Portfolio site"></a>
   <a href="https://www.linkedin.com/in/oboneprotocol"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white" height="20" alt="LinkedIn profile"></a>
 </p>
@@ -117,20 +117,14 @@ operating rules on IT service management.
 
 </details>
 
-<details>
-<summary><b>Engineering principles</b></summary>
-<br>
+## Engineering principles
 
 - A bug report becomes a failing test before it becomes a diff.
-- "Works on my machine" is an environment finding, not a fix.
 - A mismatch between code and docs may be intentional, so I ask the
   maintainers before changing either.
 - External actions are non-idempotent until proven otherwise: gate them, don't
   retry them.
-- If someone else claims an issue first, my fix stays local.
 - Decisions are written down, dated, and revised when they prove wrong.
-
-</details>
 
 ## Activity
 
@@ -140,3 +134,5 @@ operating rules on IT service management.
     <img src="https://raw.githubusercontent.com/OBOneProtocol/OBOneProtocol/output/github-contribution-grid-snake.svg" alt="My GitHub contribution graph for the last year, with a snake eating the days I contributed" width="880">
   </picture>
 </p>
+
+<!-- Commit hook: scripts/hooks/commit-msg rejects tool co-author and "Generated with" lines; enable it with ln -s ../../scripts/hooks/commit-msg .git/hooks/commit-msg -->
