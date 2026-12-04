@@ -1,10 +1,11 @@
 {
-  "_about": "Impact lines for the README contributions table. PRs found by search but missing here still get a row, using the PR title. Closed-unmerged PRs never show.",
+  "_about": "Impact lines for the README contributions table. PRs found by search but missing here still get a row, with neutral text and a warning in the job log, never the raw PR title. Closed-unmerged PRs never show.",
   "notes": {
     "career-ops-hq/career-ops": "On the project's Contributor team since November 2026.",
     "vercel-labs/agent-browser": "My fix was folded into a maintainer PR, with co-author credit."
   },
   "prs": {
+    "career-ops-hq/career-ops#8378": "A web unit test batch that runs out of time is now reported as killed after its time budget, not as a failed test, so a slow CI run no longer reads like a broken assertion.",
     "career-ops-hq/career-ops#7800": "Windows CI no longer drops approved PRs from the merge queue on a slow child start-up. The per-child test timeout now scales with the suite budget, and a real hang still fails.",
     "career-ops-hq/career-ops#7098": "The updater no longer says \"up to date\" when the commit lookup fails, such as on an API rate limit. It reports drift, and a test stubs the failed lookup.",
     "career-ops-hq/career-ops#3711": "The doctor command detects project-scoped Playwright MCP installs, resolving config in precedence order.",
