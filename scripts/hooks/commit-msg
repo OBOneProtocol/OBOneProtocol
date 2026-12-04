@@ -1,0 +1,27 @@
+#!/bin/sh
+# Reject commit messages that credit a coding tool: co-author or similar
+# trailers naming one, and "Generated with/by" lines. Human co-authors pass.
+#
+# Enable:  ln -s ../../scripts/hooks/commit-msg .git/hooks/commit-msg
+# Usage:   commit-msg MESSAGE_FILE   (git passes the file)
+
+msg_file=$1
+[ -f "$msg_file" ] || { echo "commit-msg: no message file" >&2; exit 1; }
+
+tools='copilot|claude|anthropic|openai|chatgpt|gpt-[0-9]|codex|gemini|cursor|devin|aider|codeium|windsurf|tabnine|amazon q'
+
+# Git drops comment lines and everything under the scissors line, so skip them.
+body=$(sed -e '/^# -\{8,\} >8 -\{8,\}$/,$d' -e '/^#/d' "$msg_file")
+
+hits=$(printf '%s\n' "$body" | grep -iE \
+  -e "^[[:space:]]*(co-authored-by|assisted-by|generated-by|helped-by|signed-off-by):.*($tools)" \
+  -e "^[^[:alnum:]]*generated (with|by|using) (.*[^[:alnum:]])?($tools|ai)([^[:alnum:]]|$)" \
+  -e "^[[:space:]]*(co-authored-by|assisted-by|generated-by):.*noreply@(anthropic|openai)\.com")
+
+if [ -n "$hits" ]; then
+  echo "commit-msg: tool credit lines are not allowed in this repo:" >&2
+  printf '%s\n' "$hits" | sed 's/^/  /' >&2
+  echo "Remove them and commit again." >&2
+  exit 1
+fi
+exit 0
