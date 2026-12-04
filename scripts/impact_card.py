@@ -5,12 +5,14 @@ Four tiles: merged upstream pull requests, projects with my merged fixes,
 GitHub stars on those projects, and fixes in review (authored or co-authored).
 Counts come from contributions.collect(), the same data as the README table.
 
-usage: impact_card.py LOGIN light OUT.svg [dark OUT.svg ...]
-Needs the gh CLI with a token (GH_TOKEN in CI).
+usage: impact_card.py LOGIN light OUT.svg [dark OUT.svg ...] [--fixture FILE] [--config FILE]
+  --fixture  answer API calls from a JSON file instead of GitHub (offline)
+  --config   use this contributions.json instead of the one in scripts/
+Needs the gh CLI with a token (GH_TOKEN in CI) unless --fixture is given.
 """
 import sys
 
-from contributions import collect
+from contributions import collect, fixture_api, gh, load_config
 
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 THEMES = {
@@ -83,8 +85,16 @@ def card(tiles, theme):
 
 
 def main(argv):
-    login, pairs = argv[1], argv[2:]
-    prs, stars = collect(login)
+    args = list(argv[1:])
+    opts = {}
+    for name in ("--fixture", "--config"):
+        if name in args:
+            i = args.index(name)
+            opts[name] = args[i + 1]
+            del args[i:i + 2]
+    api = fixture_api(opts["--fixture"]) if "--fixture" in opts else gh
+    login, pairs = args[0], args[1:]
+    prs, stars = collect(login, load_config(opts.get("--config")), api)
     tiles = stats(prs, stars)
     for theme, path in zip(pairs[::2], pairs[1::2]):
         open(path, "w").write(card(tiles, theme))

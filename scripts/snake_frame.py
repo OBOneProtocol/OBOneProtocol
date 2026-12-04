@@ -28,7 +28,8 @@ OUT_W = 880
 
 
 def load_calendar(path):
-    cal = json.load(open(path))["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    with open(path) as f:
+        cal = json.load(f)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     return cal["totalContributions"], [date.fromisoformat(w["firstDay"]) for w in cal["weeks"]]
 
 

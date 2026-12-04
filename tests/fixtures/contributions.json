@@ -1,0 +1,15 @@
+{
+  "_about": "Made-up config for offline tests.",
+  "notes": {"example-org/widget": "Made-up note & <markup>."},
+  "prs": {
+    "example-org/widget#12": "Stale cache keys are dropped on reload.",
+    "example-org/widget#15": "A failed write no longer leaks a file handle.",
+    "sample-labs/parser#7": "Inline <b> tags & entities parse correctly.",
+    "sample-labs/browser#40": "Cross-frame selectors resolve.",
+    "sample-labs/browser#41": "Never shown: the PR closed without merging."
+  },
+  "coauthored": [
+    {"pr": "sample-labs/browser#40", "mine": "sample-labs/browser#33"},
+    {"pr": "sample-labs/browser#41", "mine": "sample-labs/browser#34"}
+  ]
+}
