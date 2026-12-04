@@ -5,19 +5,27 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
+# Each job asks for what it needs. The build job runs third-party code and
+# can only read; the publish job can write and runs only this repo's scripts.
+permissions: {}
 
 concurrency:
   group: snake
   cancel-in-progress: true
 
 jobs:
-  generate:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test the README scripts offline
+        run: python3 -m unittest discover -s tests
 
       - name: Generate snake SVGs
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
@@ -45,13 +53,48 @@ jobs:
           python3 scripts/impact_card.py "$LOGIN" \
             light dist/impact-light.svg dark dist/impact-dark.svg
 
-      - name: Refresh the contributions table in README.md
+      # Fails the run, and so publishes nothing, if the guard refuses the table.
+      - name: Rebuild the contributions table in README.md
         env:
           GH_TOKEN: ${{ github.token }}
           LOGIN: ${{ github.repository_owner }}
+        run: python3 scripts/contributions.py "$LOGIN" README.md
+
+      - name: Upload the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-build
+          path: |
+            dist/
+            README.md
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # The same commit the build used, so a README edit pushed in between is
+      # never overwritten: the push below fails instead of forcing.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profile-build
+          path: build
+
+      # Only the contributions block is taken from the build, and it goes
+      # through the same guard again before README.md changes.
+      - name: Commit the contributions table
+        env:
           BRANCH: ${{ github.ref_name }}
         run: |
-          python3 scripts/contributions.py "$LOGIN" README.md
+          python3 scripts/contributions.py --apply-block build/README.md README.md
           if git diff --quiet -- README.md; then
             echo "contributions table unchanged"
           else
@@ -66,10 +109,13 @@ jobs:
           REPO: ${{ github.repository }}
           TOKEN: ${{ github.token }}
         run: |
-          cd dist
+          cd build/dist
           git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -q -m "Update contribution snake and impact card"
-          git push -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" output
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" \
+            push -q -f "https://github.com/${REPO}.git" output
