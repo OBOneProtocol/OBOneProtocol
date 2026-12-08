@@ -36,7 +36,7 @@
         {"text": "Holds injected and zero-width-disguised requests for sign-off",
          "check": {"type": "text", "path": "scripts/seed-demo.js", "contains": ["Zero-width"]}},
         {"text": "{N} tests on Node 22 and 24, zero dependencies",
-         "check": {"type": "count", "value": 55, "command": "npm test (node --test)", "counted": "2026-12-07"}}
+         "check": {"type": "count", "value": 57, "command": "npm test (node --test)", "counted": "2026-12-07"}}
       ],
       "tech": ["Node.js", "JavaScript", "node:test", "GitHub Actions", "LLMs"],
       "runtime": {"label": "Node", "value": ">=22", "color": "339933", "logo": "nodedotjs",
