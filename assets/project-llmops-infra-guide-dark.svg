@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-labelledby="t">
+<title id="t">llmops-infra-guide, Public. dockergen: writes a Dockerfile with a local model, and docker build decides if it worked. A failed build sends its last 40 lines back for the next attempt. Refuses risky Dockerfiles (remote ADD, --mount, custom frontends). 101 offline tests on Python 3.11 to 3.14, standard library only. Built with Python, Docker, Ollama, pytest, GitHub Actions.</title>
+<rect x=".5" y=".5" width="879" height="189" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x="28" y=".5" width="824" height="3" rx="1.5" fill="#58a6ff"/>
+<text x="28" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#e6edf3">llmops-infra-guide</text>
+<rect x="780" y="24" width="72" height="24" rx="12" fill="none" stroke="#3fb950"/>
+<text x="816.0" y="40" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#3fb950">Public</text>
+<text x="28" y="70" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#9da7b3">dockergen: writes a Dockerfile with a local model, and docker build decides if it worked</text>
+<circle cx="32" cy="94" r="3.5" fill="#3fb950"/>
+<text x="46" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">A failed build sends its last 40 lines back for the next attempt</text>
+<circle cx="32" cy="116" r="3.5" fill="#e3b341"/>
+<text x="46" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">Refuses risky Dockerfiles (remote ADD, --mount, custom frontends)</text>
+<circle cx="32" cy="138" r="3.5" fill="#d2a8ff"/>
+<text x="46" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">101 offline tests on Python 3.11 to 3.14, standard library only</text>
+<rect x="28.0" y="152" width="64.4" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="60.2" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Python</text>
+<rect x="100.4" y="152" width="64.4" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="132.6" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Docker</text>
+<rect x="172.8" y="152" width="64.4" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="205.0" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Ollama</text>
+<rect x="245.2" y="152" width="64.4" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="277.4" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">pytest</text>
+<rect x="317.6" y="152" width="123.6" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="379.4" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">GitHub Actions</text>
+</svg>

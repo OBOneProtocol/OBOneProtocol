@@ -60,6 +60,13 @@ jobs:
           LOGIN: ${{ github.repository_owner }}
         run: python3 scripts/contributions.py "$LOGIN" README.md
 
+      # Fails the run, and so publishes nothing, if a proof check or the guard
+      # refuses, or while placeholder copy is left in projects.json.
+      - name: Rebuild the project cards and block in README.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/projects_card.py README.md --assets assets --final
+
       - name: Upload the build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -67,6 +74,7 @@ jobs:
           path: |
             dist/
             README.md
+            assets/project-*.svg
           if-no-files-found: error
           retention-days: 1
 
@@ -101,6 +109,24 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -q -m "Refresh the contributions table" -- README.md
+            git push -q origin "HEAD:$BRANCH"
+          fi
+
+      # Only the projects block and the card files it names are taken from the
+      # build, through the same guard.
+      - name: Commit the project cards
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 scripts/projects_card.py --apply-block build/README.md README.md \
+            --assets-from build/assets --assets-to assets
+          git add -- README.md assets
+          if git diff --cached --quiet; then
+            echo "project cards unchanged"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Refresh the project cards"
             git push -q origin "HEAD:$BRANCH"
           fi
 

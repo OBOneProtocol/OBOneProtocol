@@ -24,6 +24,23 @@ I designed and run the multi-agent system I work with: I set the scope, decide
 what it can touch, and review and sign off on everything that goes out under
 my name.
 
+<!-- projects:start -->
+## Projects I built
+
+Small tools I designed and built end to end, each with tests and its limits written down.
+
+<p align="center">
+  <a href="https://github.com/OBOneProtocol/llmops-infra-guide"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/project-llmops-infra-guide-dark.svg">
+    <img src="assets/project-llmops-infra-guide-light.svg" alt="llmops-infra-guide, Public. dockergen: writes a Dockerfile with a local model, and docker build decides if it worked. A failed build sends its last 40 lines back for the next attempt. Refuses risky Dockerfiles (remote ADD, --mount, custom frontends). 101 offline tests on Python 3.11 to 3.14, standard library only. Built with Python, Docker, Ollama, pytest, GitHub Actions." width="880">
+  </picture></a><br>
+  <sub><a href="https://github.com/OBOneProtocol/llmops-infra-guide"><b>llmops-infra-guide</b></a>: try the retry loop with no model or Docker using --replay. Limits are listed in the README.</sub><br>
+  <a href="https://github.com/OBOneProtocol/llmops-infra-guide/actions/workflows/tests.yml"><img src="https://github.com/OBOneProtocol/llmops-infra-guide/actions/workflows/tests.yml/badge.svg" height="20" alt="llmops-infra-guide CI status"></a>
+  <img src="https://img.shields.io/github/license/OBOneProtocol/llmops-infra-guide?style=flat" height="20" alt="llmops-infra-guide license">
+  <img src="https://img.shields.io/badge/Python-3.11_to_3.14-3776AB?style=flat&logo=python&logoColor=white" height="20" alt="llmops-infra-guide runtime: Python 3.11 to 3.14">
+</p>
+<!-- projects:end -->
+
 ## Upstream contributions
 
 Each fix starts from a reproduction and lands with a regression test. The
@@ -48,15 +65,6 @@ table rebuilds itself from GitHub, and the badges show live state.
 <tr><td valign="top"><img src="https://github.com/vercel-labs.png?size=40" width="20" height="20" alt="vercel-labs avatar"> <a href="https://github.com/vercel-labs/agent-browser"><b>agent-browser</b></a><br><img src="https://img.shields.io/github/stars/vercel-labs/agent-browser?style=flat&label=stars&logo=github&color=555" height="20" alt="agent-browser GitHub stars"><br><sub>My fix was folded into a maintainer PR, with co-author credit.</sub></td><td valign="top" nowrap><a href="https://github.com/vercel-labs/agent-browser/pull/2737"><b>#2737</b></a><br><img src="https://img.shields.io/github/pulls/detail/state/vercel-labs/agent-browser/2737?style=flat&label=PR" height="20" alt="PR #2737 live state"><br><sub>co-author, from my <a href="https://github.com/vercel-labs/agent-browser/pull/2549">#2549</a></sub></td><td valign="top">frame "#selector" resolves cross-origin iframes, covered by an end-to-end test in real Chrome.</td></tr>
 </table>
 <!-- contributions:end -->
-
-## My own work
-
-**[llmops-infra-guide](https://github.com/OBOneProtocol/llmops-infra-guide)**
-<img src="https://github.com/OBOneProtocol/llmops-infra-guide/actions/workflows/tests.yml/badge.svg" height="20" alt="llmops-infra-guide test status"><br>
-dockergen: a local model writes a Dockerfile, `docker build` decides whether it
-works, and build errors go back into the next attempt. Offline tests on Python
-3.11 to 3.14, read-only CI, and safety checks that refuse risky Dockerfiles
-before they build.
 
 ## Building now (private)
 

@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import contributions as c  # noqa: E402
 import impact_card  # noqa: E402
+import projects_card as pc  # noqa: E402
 import snake_frame  # noqa: E402
 
 GITHUB = os.path.join(FIX, "github.json")
@@ -350,6 +351,238 @@ class SnakeFrame(unittest.TestCase):
                 quiet(snake_frame.main, ["snake_frame.py", cal, path, "light"])
         finally:
             shutil.rmtree(tmp)
+
+
+PROJECTS_FIX = os.path.join(FIX, "projects_gh.json")
+DENY = [r"agent-orchestration-system", r"\b(CLOUD|WEIMER|TIFA|Forge|Kastaclysm|CID|Sephiroth)\b",
+        r"co-authored-by", r"generated with", r"ai-generated", r"payoffpath", r"\bAI (wrote|built|made)\b",
+        r"[\w.+-]+@[\w-]+\.\w+", r"/Users/", r"~/", r"C:\\"]
+
+
+def slurp(path):
+    with open(path) as f:
+        return f.read()
+
+
+def project_source(**changes):
+    """A Source over the fixture, with repos/counts/files overridden in memory."""
+    with open(PROJECTS_FIX) as f:
+        data = json.load(f)
+    for key, value in changes.items():
+        data[key].update(value)
+    path = tempfile.NamedTemporaryFile("w", delete=False, suffix=".json")
+    json.dump(data, path)
+    path.close()
+    return pc.Source(path.name), path.name
+
+
+class ProjectsCard(unittest.TestCase):
+    def setUp(self):
+        self.cfg = pc.load_config()
+        self.src = pc.Source(PROJECTS_FIX)
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def build(self, cfg=None, src=None):
+        return pc.build(cfg or self.cfg, src or self.src)
+
+    def readme(self, body="old", name="README.md"):
+        path = os.path.join(self.tmp, name)
+        with open(path, "w") as f:
+            f.write(f"# P\n\n{pc.START}\n{body}\n{pc.END}\n\n## After\n")
+        return path
+
+    def test_svg_parses_in_both_themes_with_name_and_proofs(self):
+        _, files, slugs = self.build()
+        self.assertEqual(slugs, ["llmops-infra-guide", "tierline"])
+        for slug in slugs:
+            proj = next(p for p in self.cfg["projects"] if p["slug"] == slug)
+            f = pc.fields(proj, self.src)
+            for theme in ("light", "dark"):
+                root = ET.fromstring(files[f"project-{slug}-{theme}.svg"])
+                text = "".join(root.itertext())
+                self.assertIn(slug, text)
+                for proof in f["proofs"]:
+                    self.assertIn(proof, text)
+                self.assertEqual(len(f["proofs"]), 3)
+
+    def test_themes_come_from_impact_card(self):
+        self.assertIs(pc.THEMES, impact_card.THEMES)
+        _, files, _ = self.build()
+        self.assertIn(impact_card.THEMES["dark"]["tile"], files["project-tierline-dark.svg"])
+        self.assertIn(impact_card.THEMES["light"]["tile"], files["project-tierline-light.svg"])
+
+    def test_counts_come_from_fixture_not_text(self):
+        src, _ = project_source(counts={"tierline": 7, "llmops-infra-guide": 321})
+        block, files, _ = self.build(src=src)
+        self.assertIn("7 tests on Node 22 and 24", files["project-tierline-light.svg"])
+        self.assertIn("321 offline tests", files["project-llmops-infra-guide-light.svg"])
+        self.assertIn("7 tests on Node 22", block)
+        for proj in self.cfg["projects"]:
+            self.assertTrue(any("{N}" in p["text"] for p in proj["proofs"]), proj["slug"])
+
+    def test_alt_equals_card_text(self):
+        block, files, _ = self.build()
+        for proj in self.cfg["projects"]:
+            slug = proj["slug"]
+            text = pc.card_text(pc.fields(proj, self.src))
+            alt = re.search(rf'<img src="assets/project-{slug}-light\.svg" alt="([^"]+)"', block)[1]
+            self.assertEqual(alt, pc.esc(text))
+            for theme in ("light", "dark"):
+                title = ET.fromstring(files[f"project-{slug}-{theme}.svg"]).find("{http://www.w3.org/2000/svg}title")
+                self.assertEqual(title.text, text)
+
+    def test_text_fit_caps(self):
+        for proj in self.cfg["projects"]:
+            f = pc.fields(proj, pc.Source(PROJECTS_FIX))
+            pc.check_fit(f)
+            self.assertLessEqual(len(f["value"]), 90)
+            self.assertTrue(all(len(p) <= 70 for p in f["proofs"]))
+        # the copy sized {N} at 3 digits for llmops and 2 for tierline: check live-size headroom
+        for slug, big in (("llmops-infra-guide", 9999), ("tierline", 9999)):
+            src, _ = project_source(counts={slug: big})
+            proj = next(p for p in self.cfg["projects"] if p["slug"] == slug)
+            pc.check_fit(pc.fields(proj, src))
+        long = dict(pc.fields(self.cfg["projects"][0], self.src))
+        for key, value in (("value", "x" * 91), ("proofs", ["a", "b", "y" * 71]),
+                           ("tech", ["t"] * 6)):
+            with self.assertRaises(pc.GuardError):
+                pc.check_fit({**long, key: value})
+        with self.assertRaises(pc.GuardError):
+            pc.svg({**long, "tech": ["a-very-long-technology-name"] * 5}, "dark")
+
+    def test_private_missing_or_hold_emits_nothing(self):
+        for repos in ({"OBOneProtocol/tierline": {"visibility": "PRIVATE", "licenseInfo": None}},
+                      {"OBOneProtocol/tierline": {"visibility": "PUBLIC", "licenseInfo": None}},
+                      {"OBOneProtocol/tierline": None}):
+            src, _ = project_source(repos=repos)
+            block, files, slugs = self.build(src=src)
+            self.assertEqual(slugs, ["llmops-infra-guide"])
+            self.assertNotIn("tierline", block)
+            self.assertFalse([n for n in files if "tierline" in n])
+        cfg = json.loads(json.dumps(self.cfg))
+        cfg["projects"][1]["state"] = "hold"
+        block, files, slugs = self.build(cfg)
+        self.assertEqual(slugs, ["llmops-infra-guide"])
+        self.assertNotIn("github.com/OBOneProtocol/tierline", block)
+        cfg["projects"][0]["state"] = "hold"
+        block, files, slugs = self.build(cfg)
+        self.assertEqual((block, files, slugs), ("", {}, []))
+        with self.assertRaises(pc.GuardError):
+            pc.guard(block)
+
+    def test_failed_proof_check_stops_the_run(self):
+        src, _ = project_source(files={"OBOneProtocol/tierline:src/privileged.js": "nothing here"})
+        with self.assertRaises(pc.GuardError):
+            self.build(src=src)
+
+    def test_denylist(self):
+        block, files, _ = self.build()
+        corpus = [block, json.dumps(self.cfg), *files.values()]
+        for text in corpus:
+            for pat in DENY:
+                self.assertIsNone(re.search(pat, text, re.I if pat[0] != "\\" or "CLOUD" not in pat else 0),
+                                  f"denylisted {pat!r}")
+        # a planted hit must trip the same scan
+        planted = block + " Generated with a tool"
+        self.assertTrue(any(re.search(p, planted, re.I) for p in DENY))
+
+    def test_allowlist(self):
+        for proj in self.cfg["projects"]:
+            self.assertIn(proj["slug"], pc.ALLOWED)
+            self.assertEqual(proj["repo"], f"OBOneProtocol/{proj['slug']}")
+        self.assertEqual(set(pc.ALLOWED), {"llmops-infra-guide", "tierline", "payoffpath"})
+        cfg = json.loads(json.dumps(self.cfg))
+        cfg["projects"][0]["slug"] = "agent-orchestration-system"
+        with self.assertRaises(pc.GuardError):
+            self.build(cfg)
+        block, _, _ = self.build()
+        with self.assertRaises(pc.GuardError):
+            pc.guard(block.replace("llmops-infra-guide", "payoffpath-x", 1) if False else
+                     block.replace("https://github.com/OBOneProtocol/", "https://example.com/"))
+
+    def test_round_trip_and_guard(self):
+        block, files, _ = self.build()
+        path, assets = self.readme(), os.path.join(self.tmp, "assets")
+        self.assertEqual(quiet(pc.run, path, block, files, assets, False)[0], 0)
+        first = slurp(path)
+        self.assertEqual(pc.block_of(first), block)
+        self.assertEqual(quiet(pc.run, path, block, files, assets, False)[0], 0)
+        self.assertEqual(slurp(path), first)
+        self.assertEqual(pc.run(path, block, files, assets, True), 0)
+        for bad in ("", "  \n", "no heading", "## T\n\nno cards"):
+            with self.assertRaises(pc.GuardError):
+                pc.guard(bad)
+        with self.assertRaises(pc.GuardError):
+            pc.guard(block.replace("</picture>", "", 1))
+        self.assertEqual(slurp(path), first)
+
+    def test_main_refuses_without_writing(self):
+        path = self.readme()
+        before = slurp(path)
+        src, fixture = project_source(repos={"OBOneProtocol/llmops-infra-guide": {"visibility": "PRIVATE"},
+                                             "OBOneProtocol/tierline": {"visibility": "PRIVATE"}})
+        code, _, err = quiet(pc.main, ["x", path, "--assets", os.path.join(self.tmp, "a"), "--fixture", fixture])
+        self.assertEqual(code, 2)
+        self.assertEqual(slurp(path), before)
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "a")))
+
+    def test_final_refuses_placeholders(self):
+        cfg = json.loads(json.dumps(self.cfg))
+        cfg["projects"][0]["value"] = "{{VALUE_LINE}}"
+        cfgfile = os.path.join(self.tmp, "p.json")
+        with open(cfgfile, "w") as fh:
+            json.dump(cfg, fh)
+        path = self.readme()
+        argv = ["x", path, "--assets", os.path.join(self.tmp, "a"), "--fixture", PROJECTS_FIX, "--config", cfgfile]
+        self.assertEqual(quiet(pc.main, argv + ["--final"])[0], 2)
+        self.assertEqual(quiet(pc.main, argv)[0], 0)
+
+    def test_apply_block_copies_only_named_cards(self):
+        block, files, _ = self.build()
+        src_readme, dest = self.readme(block), self.readme(name="dest.md")
+        build_assets, out_assets = os.path.join(self.tmp, "ba"), os.path.join(self.tmp, "oa")
+        os.makedirs(build_assets)
+        for n, t in files.items():
+            with open(os.path.join(build_assets, n), "w") as fh:
+                fh.write(t)
+        with open(os.path.join(build_assets, "project-evil-light.svg"), "w") as fh:
+            fh.write("<svg/>")
+        argv = ["x", "--apply-block", src_readme, dest, "--assets-from", build_assets, "--assets-to", out_assets]
+        self.assertEqual(quiet(pc.main, argv)[0], 0)
+        self.assertEqual(sorted(os.listdir(out_assets)), sorted(files))
+        self.assertEqual(pc.block_of(slurp(dest)), block)
+
+    def test_real_config(self):
+        self.assertTrue(self.cfg["title"].strip() and self.cfg["intro"].strip())
+        for proj in self.cfg["projects"]:
+            self.assertEqual(len(proj["proofs"]), 3, proj["slug"])
+            for p in proj["proofs"]:
+                self.assertIn(p["check"]["type"], ("text", "count"), proj["slug"])
+                if p["check"]["type"] == "text":
+                    self.assertTrue(p["check"]["path"] and p["check"]["contains"])
+                else:
+                    self.assertIn("{N}", p["text"])
+                    self.assertTrue(p["check"]["command"] and p["check"]["value"] > 0)
+            self.assertIn(proj["state"], ("show", "hold"))
+            self.assertTrue(proj["license"] and proj["workflow"].endswith(".yml"))
+        block, _, _ = self.build()
+        for proj in self.cfg["projects"]:
+            repo, wf = proj["repo"], proj["workflow"]
+            self.assertIn(f"https://github.com/{repo}/actions/workflows/{wf}/badge.svg", block)
+            self.assertIn(f"https://img.shields.io/github/license/{repo}", block)
+        self.assertEqual(block.count('height="20"'), 3 * 2)
+        self.assertEqual(block.count("<picture>"), 2)
+
+    def test_readme_block_matches_generator(self):
+        with open(os.path.join(ROOT, "README.md")) as f:
+            text = f.read()
+        pc.guard(pc.block_of(text))
+        self.assertLess(text.index(pc.START), text.index("## Upstream contributions"))
+        self.assertNotIn("## My own work", text)
+        for slug in pc.guard(pc.block_of(text)):
+            for theme in ("light", "dark"):
+                self.assertTrue(os.path.exists(os.path.join(ROOT, "assets", f"project-{slug}-{theme}.svg")))
 
 
 class CommitMsgHook(unittest.TestCase):

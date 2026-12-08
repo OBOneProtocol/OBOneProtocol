@@ -1,0 +1,49 @@
+{
+  "_todo": "When tierline first renders (public and licensed), drop the 'Building now (private)' now-card from README.md in that same commit. See PROFILE-PROJECTS-COPY.md section 4.",
+  "title": "Projects I built",
+  "intro": "Small tools I designed and built end to end, each with tests and its limits written down.",
+  "projects": [
+    {
+      "slug": "llmops-infra-guide",
+      "repo": "OBOneProtocol/llmops-infra-guide",
+      "state": "show",
+      "license": "mit",
+      "workflow": "tests.yml",
+      "value": "dockergen: writes a Dockerfile with a local model, and docker build decides if it worked",
+      "proofs": [
+        {"text": "A failed build sends its last 40 lines back for the next attempt",
+         "check": {"type": "text", "path": "dockergen.py", "contains": ["MAX_ERROR_LINES = 40"]}},
+        {"text": "Refuses risky Dockerfiles (remote ADD, --mount, custom frontends)",
+         "check": {"type": "text", "path": "dockergen.py", "contains": ["REFUSED_PATTERNS", "def check_dockerfile"]}},
+        {"text": "{N} offline tests on Python 3.11 to 3.14, standard library only",
+         "check": {"type": "count", "value": 101, "command": "python3 -m pytest -q (integration test deselected by pytest.ini)", "counted": "2026-12-07"}}
+      ],
+      "tech": ["Python", "Docker", "Ollama", "pytest", "GitHub Actions"],
+      "runtime": {"label": "Python", "value": "3.11 to 3.14", "color": "3776AB", "logo": "python",
+                  "check": {"type": "text", "path": ".github/workflows/tests.yml", "contains": ["\"3.11\"", "\"3.14\""]}},
+      "caption": "try the retry loop with no model or Docker using --replay. Limits are listed in the README.",
+      "caption_check": {"type": "text", "path": "README.md", "contains": ["--replay", "## Limits"]}
+    },
+    {
+      "slug": "tierline",
+      "repo": "OBOneProtocol/tierline",
+      "state": "show",
+      "license": "mit",
+      "workflow": "ci.yml",
+      "value": "IT service desk: AI works the ticket, a person approves anything touching an account",
+      "proofs": [
+        {"text": "Password, access and MFA changes always wait for a person",
+         "check": {"type": "text", "path": "src/privileged.js", "contains": ["mfa"]}},
+        {"text": "Holds injected and zero-width-disguised requests for sign-off",
+         "check": {"type": "text", "path": "scripts/seed-demo.js", "contains": ["Zero-width"]}},
+        {"text": "{N} tests on Node 22 and 24, zero dependencies",
+         "check": {"type": "count", "value": 55, "command": "npm test (node --test)", "counted": "2026-12-07"}}
+      ],
+      "tech": ["Node.js", "JavaScript", "node:test", "GitHub Actions", "LLMs"],
+      "runtime": {"label": "Node", "value": ">=22", "color": "339933", "logo": "nodedotjs",
+                  "check": {"type": "text", "path": "package.json", "contains": ["\"node\": \">=22\""]}},
+      "caption": "npm run demo seeds a made-up queue on 127.0.0.1. A prototype, with its limits in the README.",
+      "caption_check": {"type": "text", "path": "README.md", "contains": ["npm run demo", "## Limits"]}
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "repos": {
+    "OBOneProtocol/llmops-infra-guide": {"visibility": "PUBLIC", "licenseInfo": {"key": "mit"}},
+    "OBOneProtocol/tierline": {"visibility": "PUBLIC", "licenseInfo": {"key": "mit"}}
+  },
+  "counts": {"llmops-infra-guide": 101, "tierline": 55},
+  "files": {
+    "OBOneProtocol/llmops-infra-guide:dockergen.py": "MAX_ERROR_LINES = 40\nREFUSED_PATTERNS = []\ndef check_dockerfile(text):\n",
+    "OBOneProtocol/llmops-infra-guide:.github/workflows/tests.yml": "python-version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]\n",
+    "OBOneProtocol/llmops-infra-guide:README.md": "run --replay\n## Limits\n",
+    "OBOneProtocol/tierline:src/privileged.js": "/\\b(mfa|2fa)\\b/i\n",
+    "OBOneProtocol/tierline:scripts/seed-demo.js": "// Zero-width space\n",
+    "OBOneProtocol/tierline:package.json": "{ \"engines\": { \"node\": \">=22\" } }\n",
+    "OBOneProtocol/tierline:README.md": "npm run demo\n## Limits\n"
+  }
+}
