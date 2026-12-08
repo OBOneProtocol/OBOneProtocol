@@ -43,6 +43,27 @@
                   "check": {"type": "text", "path": "package.json", "contains": ["\"node\": \">=22\""]}},
       "caption": "npm run demo seeds a made-up queue on 127.0.0.1. A prototype, with its limits in the README.",
       "caption_check": {"type": "text", "path": "README.md", "contains": ["npm run demo", "## Limits"]}
+    },
+    {
+      "slug": "payoffpath",
+      "repo": "OBOneProtocol/payoffpath",
+      "state": "show",
+      "license": "mit",
+      "workflow": "ci.yml",
+      "value": "Debt payoff planner that runs in the browser: no accounts, no server, no bank connections",
+      "proofs": [
+        {"text": "Compares avalanche and snowball by payoff date and total interest",
+         "check": {"type": "text", "path": "README.md", "contains": ["estimated payoff dates and total interest for each"]}},
+        {"text": "Data stays in the browser; a test fails on any network call",
+         "check": {"type": "text", "path": "src/NoNetwork.test.tsx", "contains": ["makes no network calls through a full session"]}},
+        {"text": "{N} tests on Node 22; build check blocks remote URLs and trackers",
+         "check": {"type": "count", "value": 86, "command": "npx vitest run", "counted": "2026-12-08"}}
+      ],
+      "tech": ["React 19", "TypeScript", "Vite", "Recharts", "Vitest"],
+      "runtime": {"label": "Node", "value": "22", "color": "339933", "logo": "nodedotjs",
+                  "check": {"type": "text", "path": ".github/workflows/ci.yml", "contains": ["node-version: \"22\""]}},
+      "caption": "Opens on made-up sample debts, and one control deletes everything saved. Estimates, not financial advice.",
+      "caption_check": {"type": "text", "path": "README.md", "contains": ["The planner opens on invented sample debts", "One control clears everything the app saved", "This is not financial, legal or tax advice"]}
     }
   ]
 }

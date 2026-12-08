@@ -35,7 +35,7 @@ from impact_card import FONT, THEMES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 START, END = "<!-- projects:start -->", "<!-- projects:end -->"
-ALLOWED = ("llmops-infra-guide", "tierline")
+ALLOWED = ("llmops-infra-guide", "tierline", "payoffpath")
 TAGS = {"p", "a", "picture", "source", "img", "br", "sub", "b"}
 W, H, PAD = 880, 190, 28
 CAPS = {"value": 90, "proof": 70, "tech": 5, "name": 40}

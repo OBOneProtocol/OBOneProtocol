@@ -1,9 +1,29 @@
 {
   "repos": {
-    "OBOneProtocol/llmops-infra-guide": {"visibility": "PUBLIC", "licenseInfo": {"key": "mit"}},
-    "OBOneProtocol/tierline": {"visibility": "PUBLIC", "licenseInfo": {"key": "mit"}}
+    "OBOneProtocol/llmops-infra-guide": {
+      "visibility": "PUBLIC",
+      "licenseInfo": {
+        "key": "mit"
+      }
+    },
+    "OBOneProtocol/tierline": {
+      "visibility": "PUBLIC",
+      "licenseInfo": {
+        "key": "mit"
+      }
+    },
+    "OBOneProtocol/payoffpath": {
+      "visibility": "PUBLIC",
+      "licenseInfo": {
+        "key": "mit"
+      }
+    }
   },
-  "counts": {"llmops-infra-guide": 101, "tierline": 55},
+  "counts": {
+    "llmops-infra-guide": 101,
+    "tierline": 55,
+    "payoffpath": 86
+  },
   "files": {
     "OBOneProtocol/llmops-infra-guide:dockergen.py": "MAX_ERROR_LINES = 40\nREFUSED_PATTERNS = []\ndef check_dockerfile(text):\n",
     "OBOneProtocol/llmops-infra-guide:.github/workflows/tests.yml": "python-version: [\"3.11\", \"3.12\", \"3.13\", \"3.14\"]\n",
@@ -11,6 +31,9 @@
     "OBOneProtocol/tierline:src/privileged.js": "/\\b(mfa|2fa)\\b/i\n",
     "OBOneProtocol/tierline:scripts/seed-demo.js": "// Zero-width space\n",
     "OBOneProtocol/tierline:package.json": "{ \"engines\": { \"node\": \">=22\" } }\n",
-    "OBOneProtocol/tierline:README.md": "npm run demo\n## Limits\n"
+    "OBOneProtocol/tierline:README.md": "npm run demo\n## Limits\n",
+    "OBOneProtocol/payoffpath:README.md": "estimated payoff dates and total interest for each\nThe planner opens on invented sample debts\nOne control clears everything the app saved\nThis is not financial, legal or tax advice\n",
+    "OBOneProtocol/payoffpath:src/NoNetwork.test.tsx": "makes no network calls through a full session\n",
+    "OBOneProtocol/payoffpath:.github/workflows/ci.yml": "node-version: \"22\"\n"
   }
 }

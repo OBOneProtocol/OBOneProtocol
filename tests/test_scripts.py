@@ -367,7 +367,6 @@ DENY_DIGESTS = {
     "c24e634b4715c17c726b3e994d7727ddfa39d2b9ccfcaedb2fc17a6e3b16ae6c": False,
     "5424626b932a2ff9d191f0982447a979fddd8b4be251e924370cb66900df018e": True,
     "63114a1e2c04058ef47bf4cac577d02657a33628f7362fdd5255a75f238beae0": False,
-    "6ec7dfcca4cc9ed336530a39ed417d90eb93c4d70be769e42c91eea32347a523": False,
 }
 DENY = [r"co-authored-by", r"generated with", r"ai-generated", r"\bAI (wrote|built|made)\b",
         r"[\w.+-]+@[\w-]+\.\w+", r"/Users/", r"~/", r"C:\\"]
@@ -422,7 +421,7 @@ class ProjectsCard(unittest.TestCase):
 
     def test_svg_parses_in_both_themes_with_name_and_proofs(self):
         _, files, slugs = self.build()
-        self.assertEqual(slugs, ["llmops-infra-guide", "tierline"])
+        self.assertEqual(slugs, ["llmops-infra-guide", "tierline", "payoffpath"])
         for slug in slugs:
             proj = next(p for p in self.cfg["projects"] if p["slug"] == slug)
             f = pc.fields(proj, self.src)
@@ -467,7 +466,7 @@ class ProjectsCard(unittest.TestCase):
             self.assertLessEqual(len(f["value"]), 90)
             self.assertTrue(all(len(p) <= 70 for p in f["proofs"]))
         # the copy sized {N} at 3 digits for llmops and 2 for tierline: check live-size headroom
-        for slug, big in (("llmops-infra-guide", 9999), ("tierline", 9999)):
+        for slug, big in (("llmops-infra-guide", 9999), ("tierline", 9999), ("payoffpath", 999)):
             src, _ = project_source(counts={slug: big})
             proj = next(p for p in self.cfg["projects"] if p["slug"] == slug)
             pc.check_fit(pc.fields(proj, src))
@@ -485,15 +484,16 @@ class ProjectsCard(unittest.TestCase):
                       {"OBOneProtocol/tierline": None}):
             src, _ = project_source(repos=repos)
             block, files, slugs = self.build(src=src)
-            self.assertEqual(slugs, ["llmops-infra-guide"])
+            self.assertEqual(slugs, ["llmops-infra-guide", "payoffpath"])
             self.assertNotIn("tierline", block)
             self.assertFalse([n for n in files if "tierline" in n])
         cfg = json.loads(json.dumps(self.cfg))
         cfg["projects"][1]["state"] = "hold"
         block, files, slugs = self.build(cfg)
-        self.assertEqual(slugs, ["llmops-infra-guide"])
+        self.assertEqual(slugs, ["llmops-infra-guide", "payoffpath"])
         self.assertNotIn("github.com/OBOneProtocol/tierline", block)
         cfg["projects"][0]["state"] = "hold"
+        cfg["projects"][2]["state"] = "hold"
         block, files, slugs = self.build(cfg)
         self.assertEqual((block, files, slugs), ("", {}, []))
         with self.assertRaises(pc.GuardError):
@@ -531,7 +531,7 @@ class ProjectsCard(unittest.TestCase):
         for proj in self.cfg["projects"]:
             self.assertIn(proj["slug"], pc.ALLOWED)
             self.assertEqual(proj["repo"], f"OBOneProtocol/{proj['slug']}")
-        self.assertEqual(set(pc.ALLOWED), {"llmops-infra-guide", "tierline"})
+        self.assertEqual(set(pc.ALLOWED), {"llmops-infra-guide", "tierline", "payoffpath"})
         cfg = json.loads(json.dumps(self.cfg))
         cfg["projects"][0]["slug"] = "not-on-the-list"
         with self.assertRaises(pc.GuardError):
@@ -583,7 +583,8 @@ class ProjectsCard(unittest.TestCase):
         path = self.readme()
         before = slurp(path)
         src, fixture = project_source(repos={"OBOneProtocol/llmops-infra-guide": {"visibility": "PRIVATE"},
-                                             "OBOneProtocol/tierline": {"visibility": "PRIVATE"}})
+                                             "OBOneProtocol/tierline": {"visibility": "PRIVATE"},
+                                             "OBOneProtocol/payoffpath": {"visibility": "PRIVATE"}})
         code, _, err = quiet(pc.main, ["x", path, "--assets", os.path.join(self.tmp, "a"), "--fixture", fixture])
         self.assertEqual(code, 2)
         self.assertEqual(slurp(path), before)
@@ -633,8 +634,8 @@ class ProjectsCard(unittest.TestCase):
             repo, wf = proj["repo"], proj["workflow"]
             self.assertIn(f"https://github.com/{repo}/actions/workflows/{wf}/badge.svg", block)
             self.assertIn(f"https://img.shields.io/github/license/{repo}", block)
-        self.assertEqual(block.count('height="20"'), 3 * 2)
-        self.assertEqual(block.count("<picture>"), 2)
+        self.assertEqual(block.count('height="20"'), 3 * 3)
+        self.assertEqual(block.count("<picture>"), 3)
 
     def test_readme_block_matches_generator(self):
         with open(os.path.join(ROOT, "README.md")) as f:

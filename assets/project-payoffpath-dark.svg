@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-labelledby="t">
+<title id="t">payoffpath, Public. Debt payoff planner that runs in the browser: no accounts, no server, no bank connections. Compares avalanche and snowball by payoff date and total interest. Data stays in the browser; a test fails on any network call. 86 tests on Node 22; build check blocks remote URLs and trackers. Built with React 19, TypeScript, Vite, Recharts, Vitest.</title>
+<rect x=".5" y=".5" width="879" height="189" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x="28" y=".5" width="824" height="3" rx="1.5" fill="#58a6ff"/>
+<text x="28" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#e6edf3">payoffpath</text>
+<rect x="780" y="24" width="72" height="24" rx="12" fill="none" stroke="#3fb950"/>
+<text x="816.0" y="40" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#3fb950">Public</text>
+<text x="28" y="70" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#9da7b3">Debt payoff planner that runs in the browser: no accounts, no server, no bank connections</text>
+<circle cx="32" cy="94" r="3.5" fill="#3fb950"/>
+<text x="46" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">Compares avalanche and snowball by payoff date and total interest</text>
+<circle cx="32" cy="116" r="3.5" fill="#e3b341"/>
+<text x="46" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">Data stays in the browser; a test fails on any network call</text>
+<circle cx="32" cy="138" r="3.5" fill="#d2a8ff"/>
+<text x="46" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">86 tests on Node 22; build check blocks remote URLs and trackers</text>
+<rect x="28.0" y="152" width="79.2" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="67.6" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">React 19</text>
+<rect x="115.2" y="152" width="94.0" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="162.2" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">TypeScript</text>
+<rect x="217.2" y="152" width="49.6" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="242.0" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Vite</text>
+<rect x="274.8" y="152" width="79.2" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="314.4" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Recharts</text>
+<rect x="362.0" y="152" width="64.4" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="394.2" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Vitest</text>
+</svg>
