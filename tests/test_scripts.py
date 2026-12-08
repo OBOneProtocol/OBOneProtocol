@@ -3,6 +3,7 @@
 Run: python3 -m unittest discover -s tests
 """
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -354,9 +355,36 @@ class SnakeFrame(unittest.TestCase):
 
 
 PROJECTS_FIX = os.path.join(FIX, "projects_gh.json")
-DENY = [r"agent-orchestration-system", r"\b(CLOUD|WEIMER|TIFA|Forge|Kastaclysm|CID|Sephiroth)\b",
-        r"co-authored-by", r"generated with", r"ai-generated", r"payoffpath", r"\bAI (wrote|built|made)\b",
+# Internal names are never written out here: only sha256 digests of the lowercased
+# terms. The flag marks terms that are also ordinary words, matched only when upper case.
+DENY_DIGESTS = {
+    "480eb94d42ae9ffb647d8dd3cba6934f2ae388139910cdb2f1768023bb3147c4": False,
+    "a39be28ab5e2b16889335d272b59da404e3cad1db877f8b536a23e2292cc3094": False,
+    "56681010b753e1abe52c449d0aab291b28f1808a3a91b6baeaa726883baad4b0": True,
+    "7fad9e0b48ce88608850be02c813654f5bf422b7257b77fbba8f43b02dfa14d0": False,
+    "64897576f4fc55beb6937f39cbf5ea4f4dda3e79acedaff392403870b6ce833d": False,
+    "71b41d6dd48dc58eba8f5cf9edf30fef6597fdf285a521bb8fcbad4b3d50887d": False,
+    "c24e634b4715c17c726b3e994d7727ddfa39d2b9ccfcaedb2fc17a6e3b16ae6c": False,
+    "5424626b932a2ff9d191f0982447a979fddd8b4be251e924370cb66900df018e": True,
+    "63114a1e2c04058ef47bf4cac577d02657a33628f7362fdd5255a75f238beae0": False,
+    "6ec7dfcca4cc9ed336530a39ed417d90eb93c4d70be769e42c91eea32347a523": False,
+}
+DENY = [r"co-authored-by", r"generated with", r"ai-generated", r"\bAI (wrote|built|made)\b",
         r"[\w.+-]+@[\w-]+\.\w+", r"/Users/", r"~/", r"C:\\"]
+
+
+def denied_terms(text, digests=DENY_DIGESTS):
+    """Words, and every run of words inside a hyphenated token, whose digest is denied."""
+    hits = []
+    for tok in re.findall(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*", text):
+        parts = tok.split("-")
+        for i in range(len(parts)):
+            for j in range(i + 1, len(parts) + 1):
+                cand = "-".join(parts[i:j])
+                upper_only = digests.get(hashlib.sha256(cand.lower().encode()).hexdigest())
+                if upper_only is not None and (not upper_only or cand.isupper()):
+                    hits.append(cand)
+    return hits
 
 
 def slurp(path):
@@ -480,26 +508,60 @@ class ProjectsCard(unittest.TestCase):
         block, files, _ = self.build()
         corpus = [block, json.dumps(self.cfg), *files.values()]
         for text in corpus:
+            self.assertEqual(denied_terms(text), [])
             for pat in DENY:
-                self.assertIsNone(re.search(pat, text, re.I if pat[0] != "\\" or "CLOUD" not in pat else 0),
-                                  f"denylisted {pat!r}")
+                self.assertIsNone(re.search(pat, text, re.I), f"denylisted {pat!r}")
         # a planted hit must trip the same scan
         planted = block + " Generated with a tool"
         self.assertTrue(any(re.search(p, planted, re.I) for p in DENY))
+
+    def test_denylist_catches_a_planted_term(self):
+        word = "zzdummyterm"  # harmless; its digest is added only here, at runtime
+        digests = {**DENY_DIGESTS, hashlib.sha256(word.encode()).hexdigest(): False}
+        block, _, _ = self.build()
+        self.assertEqual(denied_terms(block, digests), [])
+        self.assertEqual(denied_terms(block + f" see {word.upper()}.", digests), [word.upper()])
+        self.assertEqual(denied_terms(block + f" my-{word}-x", digests), [word])
+        self.assertEqual(denied_terms(f"a {word}b c", digests), [])
+        # case-sensitive entries only match upper case
+        flagged = {hashlib.sha256(word.encode()).hexdigest(): True}
+        self.assertEqual(denied_terms(f"{word} {word.upper()}", flagged), [word.upper()])
 
     def test_allowlist(self):
         for proj in self.cfg["projects"]:
             self.assertIn(proj["slug"], pc.ALLOWED)
             self.assertEqual(proj["repo"], f"OBOneProtocol/{proj['slug']}")
-        self.assertEqual(set(pc.ALLOWED), {"llmops-infra-guide", "tierline", "payoffpath"})
+        self.assertEqual(set(pc.ALLOWED), {"llmops-infra-guide", "tierline"})
         cfg = json.loads(json.dumps(self.cfg))
-        cfg["projects"][0]["slug"] = "agent-orchestration-system"
+        cfg["projects"][0]["slug"] = "not-on-the-list"
         with self.assertRaises(pc.GuardError):
             self.build(cfg)
         block, _, _ = self.build()
         with self.assertRaises(pc.GuardError):
-            pc.guard(block.replace("llmops-infra-guide", "payoffpath-x", 1) if False else
-                     block.replace("https://github.com/OBOneProtocol/", "https://example.com/"))
+            pc.guard(block.replace("https://github.com/OBOneProtocol/", "https://example.com/"))
+
+    def test_guard_refuses_injected_content(self):
+        block, _, _ = self.build()
+        cfg = self.cfg
+        pc.guard(block, cfg)  # the real block passes the strict check
+        link = "[click](https://example.com/x)"
+        image = "![x](https://example.com/p.png)"
+        for bad in (block + "\n" + link, block + "\n" + image,
+                    block.replace("</p>", f'<a href="https://example.com/">x</a></p>', 1),
+                    block.replace("</p>", '<img src="https://example.com/p.png" alt="x"></p>', 1),
+                    block.replace("</p>", "<script>x</script></p>", 1),
+                    block.replace("</p>", "<iframe src=\"assets/x\"></iframe></p>", 1),
+                    block.replace("<br>", "<br><div>hi</div>", 1)):
+            with self.assertRaises(pc.GuardError, msg=bad[-80:]):
+                pc.guard(bad)
+        for bad in (block.replace("</p>", "Buy now</p>", 1),
+                    block.replace("Small tools", "Other tools", 1)):
+            pc.guard(bad)  # shape alone cannot tell
+            with self.assertRaises(pc.GuardError):
+                pc.guard(bad, cfg)
+        alt = re.search(r'alt="([^"]+)" width="880"', block).group(1)
+        with self.assertRaises(pc.GuardError):
+            pc.guard(block.replace(alt, alt + " extra", 1), cfg)
 
     def test_round_trip_and_guard(self):
         block, files, _ = self.build()

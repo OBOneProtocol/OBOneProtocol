@@ -1,5 +1,4 @@
 {
-  "_todo": "When tierline first renders (public and licensed), drop the 'Building now (private)' now-card from README.md in that same commit. See PROFILE-PROJECTS-COPY.md section 4.",
   "title": "Projects I built",
   "intro": "Small tools I designed and built end to end, each with tests and its limits written down.",
   "projects": [
@@ -15,8 +14,8 @@
          "check": {"type": "text", "path": "dockergen.py", "contains": ["MAX_ERROR_LINES = 40"]}},
         {"text": "Refuses risky Dockerfiles (remote ADD, --mount, custom frontends)",
          "check": {"type": "text", "path": "dockergen.py", "contains": ["REFUSED_PATTERNS", "def check_dockerfile"]}},
-        {"text": "{N} offline tests on Python 3.11 to 3.14, standard library only",
-         "check": {"type": "count", "value": 101, "command": "python3 -m pytest -q (integration test deselected by pytest.ini)", "counted": "2026-12-07"}}
+        {"text": "No dependencies to run; {N} offline tests on Python 3.11 to 3.14",
+         "check": {"type": "count", "value": 101, "command": "python3 -m pytest -q (integration test deselected by pytest.ini; pytest is needed for the tests, not to run the tool)", "counted": "2026-12-07"}}
       ],
       "tech": ["Python", "Docker", "Ollama", "pytest", "GitHub Actions"],
       "runtime": {"label": "Python", "value": "3.11 to 3.14", "color": "3776AB", "logo": "python",

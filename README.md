@@ -32,7 +32,7 @@ Small tools I designed and built end to end, each with tests and its limits writ
 <p align="center">
   <a href="https://github.com/OBOneProtocol/llmops-infra-guide"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-llmops-infra-guide-dark.svg">
-    <img src="assets/project-llmops-infra-guide-light.svg" alt="llmops-infra-guide, Public. dockergen: writes a Dockerfile with a local model, and docker build decides if it worked. A failed build sends its last 40 lines back for the next attempt. Refuses risky Dockerfiles (remote ADD, --mount, custom frontends). 101 offline tests on Python 3.11 to 3.14, standard library only. Built with Python, Docker, Ollama, pytest, GitHub Actions." width="880">
+    <img src="assets/project-llmops-infra-guide-light.svg" alt="llmops-infra-guide, Public. dockergen: writes a Dockerfile with a local model, and docker build decides if it worked. A failed build sends its last 40 lines back for the next attempt. Refuses risky Dockerfiles (remote ADD, --mount, custom frontends). No dependencies to run; 101 offline tests on Python 3.11 to 3.14. Built with Python, Docker, Ollama, pytest, GitHub Actions." width="880">
   </picture></a><br>
   <sub><a href="https://github.com/OBOneProtocol/llmops-infra-guide"><b>llmops-infra-guide</b></a>: try the retry loop with no model or Docker using --replay. Limits are listed in the README.</sub><br>
   <a href="https://github.com/OBOneProtocol/llmops-infra-guide/actions/workflows/tests.yml"><img src="https://github.com/OBOneProtocol/llmops-infra-guide/actions/workflows/tests.yml/badge.svg" height="20" alt="llmops-infra-guide CI status"></a>

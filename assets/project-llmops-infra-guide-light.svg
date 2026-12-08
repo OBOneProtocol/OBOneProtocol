@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-labelledby="t">
-<title id="t">llmops-infra-guide, Public. dockergen: writes a Dockerfile with a local model, and docker build decides if it worked. A failed build sends its last 40 lines back for the next attempt. Refuses risky Dockerfiles (remote ADD, --mount, custom frontends). 101 offline tests on Python 3.11 to 3.14, standard library only. Built with Python, Docker, Ollama, pytest, GitHub Actions.</title>
+<title id="t">llmops-infra-guide, Public. dockergen: writes a Dockerfile with a local model, and docker build decides if it worked. A failed build sends its last 40 lines back for the next attempt. Refuses risky Dockerfiles (remote ADD, --mount, custom frontends). No dependencies to run; 101 offline tests on Python 3.11 to 3.14. Built with Python, Docker, Ollama, pytest, GitHub Actions.</title>
 <rect x=".5" y=".5" width="879" height="189" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
 <rect x="28" y=".5" width="824" height="3" rx="1.5" fill="#0969da"/>
 <text x="28" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#1f2328">llmops-infra-guide</text>
@@ -11,7 +11,7 @@
 <circle cx="32" cy="116" r="3.5" fill="#9a6700"/>
 <text x="46" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#1f2328">Refuses risky Dockerfiles (remote ADD, --mount, custom frontends)</text>
 <circle cx="32" cy="138" r="3.5" fill="#8250df"/>
-<text x="46" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#1f2328">101 offline tests on Python 3.11 to 3.14, standard library only</text>
+<text x="46" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#1f2328">No dependencies to run; 101 offline tests on Python 3.11 to 3.14</text>
 <rect x="28.0" y="152" width="64.4" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
 <text x="60.2" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#59636e">Python</text>
 <rect x="100.4" y="152" width="64.4" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>

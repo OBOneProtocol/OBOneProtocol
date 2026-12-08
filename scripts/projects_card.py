@@ -21,6 +21,7 @@ usage: projects_card.py README --assets DIR [--fixture FILE] [--config FILE] [--
   --apply-block  copy only the projects block and its card files, after the guard; no network
 Exit 2 means the guard or a check refused and nothing was written.
 """
+import html
 import json
 import os
 import re
@@ -34,7 +35,8 @@ from impact_card import FONT, THEMES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 START, END = "<!-- projects:start -->", "<!-- projects:end -->"
-ALLOWED = ("llmops-infra-guide", "tierline", "payoffpath")
+ALLOWED = ("llmops-infra-guide", "tierline")
+TAGS = {"p", "a", "picture", "source", "img", "br", "sub", "b"}
 W, H, PAD = 880, 190, 28
 CAPS = {"value": 90, "proof": 70, "tech": 5, "name": 40}
 PLACEHOLDER = re.compile(r"\{\{[^}]*\}\}")
@@ -240,8 +242,43 @@ def block_of(text):
     return m.group(1) if m else None
 
 
-def guard(block):
-    """Raise GuardError unless block is a block this script could have made."""
+def _url_ok(url):
+    slugs = "|".join(re.escape(x) for x in ALLOWED)
+    return bool(re.fullmatch(rf"https://github\.com/OBOneProtocol/(?:{slugs})(?:/[A-Za-z0-9_./-]*)?", url)
+                or re.fullmatch(r"https://img\.shields\.io/[^\s\"'<>]*", url)
+                or re.fullmatch(rf"assets/project-(?:{slugs})-(?:light|dark)\.svg", url))
+
+
+def _alt_patterns(config):
+    """Regexes for every alt text the generator can write; {N} is any number."""
+    pats = []
+    for proj in config["projects"]:
+        slug, rt = proj["slug"], proj["runtime"]
+        f = fields(proj, Source())
+        f["proofs"] = [p["text"] for p in proj["proofs"]]
+        card = re.escape(card_text(f)).replace(re.escape("{N}"), r"\d+")
+        pats += [card, re.escape(f"{slug} CI status"), re.escape(f"{slug} license"),
+                 re.escape(f"{slug} runtime: {rt['label']} {rt['value']}")]
+    return [re.compile(x) for x in pats]
+
+
+def guard_text(block, config):
+    """Every visible word and alt text must come from projects.json."""
+    ok = {f"## {config['title']}", config["intro"]}
+    for proj in config["projects"]:
+        ok |= {proj["slug"], f": {proj['caption']}"}
+    for alt in re.findall(r'\balt="([^"]*)"', block):
+        if not any(p.fullmatch(html.unescape(alt)) for p in _alt_patterns(config)):
+            raise GuardError(f"alt text is not from projects.json: {alt[:60]}")
+    for line in re.sub(r"<[^>]*>", "\n", block).splitlines():
+        if line.strip() and html.unescape(line.strip()) not in ok:
+            raise GuardError(f"text is not from projects.json: {line.strip()[:60]}")
+
+
+def guard(block, config=None):
+    """Raise GuardError unless block is a block this script could have made.
+
+    With config (projects.json), also require that all text comes from it."""
     if not block or not block.strip():
         raise GuardError("the projects block is empty")
     if not block.startswith("## "):
@@ -260,9 +297,19 @@ def guard(block):
             raise GuardError(f"{slug} has no dark card")
         if not alt.strip():
             raise GuardError(f"{slug} has an empty alt text")
-    for url in re.findall(r'href="(https?://[^"]+)"', block):
-        if not url.startswith("https://github.com/OBOneProtocol/"):
+    for tag in re.findall(r"</?\s*([A-Za-z][^\s/>]*)", block):
+        if tag.lower() not in TAGS:
+            raise GuardError(f"unexpected tag <{tag}>")
+    if re.search(r"\]\(|!\[|\]:", block):
+        raise GuardError("markdown links and images are not allowed in the projects block")
+    for url in re.findall(r'\b(?:src|srcset|href)="([^"]*)"', block):
+        if not _url_ok(url):
             raise GuardError(f"unexpected link {url}")
+    for url in re.findall(r"https?://[^\s\"'<>]+", block):
+        if not _url_ok(url):
+            raise GuardError(f"unexpected link {url}")
+    if config is not None:
+        guard_text(block, config)
     return seen
 
 
@@ -292,8 +339,8 @@ def write_if_changed(path, text):
     return True
 
 
-def run(readme, block, files, assets, check):
-    guard(block)
+def run(readme, block, files, assets, check, config=None):
+    guard(block, config)
     check_svgs(files)
     with open(readme) as f:
         text = f.read()
@@ -338,7 +385,8 @@ def main(argv):
                 block = block_of(f.read())
             if block is None:
                 sys.exit(f"{apply_src} has no projects markers")
-            slugs = guard(block)
+            config = load_config(config_path)
+            slugs = guard(block, config)
             files = {}
             for slug in slugs:
                 for theme in ("light", "dark"):
@@ -347,12 +395,12 @@ def main(argv):
                         files[name] = f.read()
             if PLACEHOLDER.search(block) and final:
                 raise GuardError("placeholder copy is still in the block")
-            return run(args[0], block, files, a_to, check)
+            return run(args[0], block, files, a_to, check, config)
         config = load_config(config_path)
         block, files, _ = build(config, Source(fixture))
         if final and PLACEHOLDER.search(block + json.dumps(config)):
             raise GuardError("placeholder copy is still in projects.json")
-        return run(args[0], block, files, assets, check)
+        return run(args[0], block, files, assets, check, config)
     except GuardError as e:
         print(f"error: nothing written: {e}", file=sys.stderr)
         if os.environ.get("GITHUB_ACTIONS"):
