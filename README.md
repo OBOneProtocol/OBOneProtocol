@@ -77,14 +77,7 @@ table rebuilds itself from GitHub, and the badges show live state.
 </table>
 <!-- contributions:end -->
 
-## Building now (private)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/now-dark.svg">
-    <img src="assets/now-light.svg" alt="Now (private work): building an AI IT service desk where agents triage and people approve privileged fixes; running my agent workflows on Claude Code and Copilot CLI, among other tools; shipping upstream fixes, each with a regression test and my review; next, an operator console to halt, hand off and review any run." width="880">
-  </picture>
-</p>
+## Tools I work with
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" height="20" alt="Python">
