@@ -39,6 +39,17 @@ Small tools I designed and built end to end, each with tests and its limits writ
   <img src="https://img.shields.io/github/license/OBOneProtocol/llmops-infra-guide?style=flat" height="20" alt="llmops-infra-guide license">
   <img src="https://img.shields.io/badge/Python-3.11_to_3.14-3776AB?style=flat&logo=python&logoColor=white" height="20" alt="llmops-infra-guide runtime: Python 3.11 to 3.14">
 </p>
+
+<p align="center">
+  <a href="https://github.com/OBOneProtocol/tierline"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/project-tierline-dark.svg">
+    <img src="assets/project-tierline-light.svg" alt="tierline, Public. IT service desk: AI works the ticket, a person approves anything touching an account. Password, access and MFA changes always wait for a person. Holds injected and zero-width-disguised requests for sign-off. 57 tests on Node 22 and 24, zero dependencies. Built with Node.js, JavaScript, node:test, GitHub Actions, LLMs." width="880">
+  </picture></a><br>
+  <sub><a href="https://github.com/OBOneProtocol/tierline"><b>tierline</b></a>: npm run demo seeds a made-up queue on 127.0.0.1. A prototype, with its limits in the README.</sub><br>
+  <a href="https://github.com/OBOneProtocol/tierline/actions/workflows/ci.yml"><img src="https://github.com/OBOneProtocol/tierline/actions/workflows/ci.yml/badge.svg" height="20" alt="tierline CI status"></a>
+  <img src="https://img.shields.io/github/license/OBOneProtocol/tierline?style=flat" height="20" alt="tierline license">
+  <img src="https://img.shields.io/badge/Node-%3E%3D22-339933?style=flat&logo=nodedotjs&logoColor=white" height="20" alt="tierline runtime: Node &gt;=22">
+</p>
 <!-- projects:end -->
 
 ## Upstream contributions

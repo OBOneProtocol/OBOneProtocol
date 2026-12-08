@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-labelledby="t">
+<title id="t">tierline, Public. IT service desk: AI works the ticket, a person approves anything touching an account. Password, access and MFA changes always wait for a person. Holds injected and zero-width-disguised requests for sign-off. 57 tests on Node 22 and 24, zero dependencies. Built with Node.js, JavaScript, node:test, GitHub Actions, LLMs.</title>
+<rect x=".5" y=".5" width="879" height="189" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="28" y=".5" width="824" height="3" rx="1.5" fill="#0969da"/>
+<text x="28" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#1f2328">tierline</text>
+<rect x="780" y="24" width="72" height="24" rx="12" fill="none" stroke="#1a7f37"/>
+<text x="816.0" y="40" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1a7f37">Public</text>
+<text x="28" y="70" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#59636e">IT service desk: AI works the ticket, a person approves anything touching an account</text>
+<circle cx="32" cy="94" r="3.5" fill="#1a7f37"/>
+<text x="46" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#1f2328">Password, access and MFA changes always wait for a person</text>
+<circle cx="32" cy="116" r="3.5" fill="#9a6700"/>
+<text x="46" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#1f2328">Holds injected and zero-width-disguised requests for sign-off</text>
+<circle cx="32" cy="138" r="3.5" fill="#8250df"/>
+<text x="46" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#1f2328">57 tests on Node 22 and 24, zero dependencies</text>
+<rect x="28.0" y="152" width="71.8" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="63.9" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#59636e">Node.js</text>
+<rect x="107.8" y="152" width="94.0" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="154.8" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#59636e">JavaScript</text>
+<rect x="209.8" y="152" width="86.6" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="253.1" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#59636e">node:test</text>
+<rect x="304.4" y="152" width="123.6" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="366.2" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#59636e">GitHub Actions</text>
+<rect x="436.0" y="152" width="49.6" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="460.8" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#59636e">LLMs</text>
+</svg>
