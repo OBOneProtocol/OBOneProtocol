@@ -24,6 +24,9 @@ I designed and run the multi-agent system I work with: I set the scope, decide
 what it can touch, and review and sign off on everything that goes out under
 my name.
 
+Start here: a service desk prototype, a planner that runs in your browser, and a fix the maintainers merged.
+[tierline](https://github.com/OBOneProtocol/tierline) · [payoffpath demo](https://oboneprotocol.github.io/payoffpath/) · [career-ops #8378](https://github.com/career-ops-hq/career-ops/pull/8378)
+
 <!-- projects:start -->
 ## Projects I built
 
