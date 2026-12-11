@@ -96,6 +96,11 @@ jobs:
           name: profile-build
           path: build
 
+      # Every push below goes through scripts/hooks/pre-push: it fails on a
+      # credit line, a non-noreply email, or anything but a fast-forward.
+      - name: Turn on the push guard
+        run: git config core.hooksPath scripts/hooks
+
       # Only the contributions block is taken from the build, and it goes
       # through the same guard again before README.md changes.
       - name: Commit the contributions table
