@@ -1,0 +1,41 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+# Read-only: no secrets, no token that can write.
+permissions: {}
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Test the README scripts offline
+        run: python3 -m unittest discover -s tests
+
+      # Commit messages in the pushed or proposed range must carry no tool credit.
+      - name: Check commit messages
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: sh scripts/hooks/check-range "${PR_BASE:-$PUSH_BEFORE}" "$HEAD_SHA"
+
+      # Merged PRs must have a written line. Open PRs are allowed to wait for
+      # one (a new PR shows neutral text until its line is added); the number
+      # allowed is today's count, so it can only go down.
+      - name: Check for neutral rows in the contributions table
+        run: python3 scripts/contributions.py --check-neutral 5 README.md
