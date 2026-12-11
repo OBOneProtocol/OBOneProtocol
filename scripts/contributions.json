@@ -13,9 +13,16 @@
     "we-promise/sure#5038": "Rotating the Brandfetch client ID in settings repairs every stored merchant and security logo, with no data backfill.",
     "eugenioenko/ttt#1601": "New untitled files follow the editor's insertSpaces and tabSize settings, checked against the built binary.",
     "vercel-labs/agent-browser#2737": "frame \"#selector\" resolves cross-origin iframes, covered by an end-to-end test in real Chrome.",
-    "conductor-oss/conductor#1831": "The MySQL queue keeps its unack sweep scheduled after a failed run, so a dropped DB connection no longer strands workflows until restart."
+    "conductor-oss/conductor#1831": "The MySQL queue keeps its unack sweep scheduled after a failed run, so a dropped DB connection no longer strands workflows until restart.",
+    "career-ops-hq/career-ops#8793": "A new user who cloned the repo and opened the CLI saw an empty prompt, and a greeting didn't start setup. Now it does, a profile copied from the example is flagged, and setup ends by offering a first scan.",
+    "career-ops-hq/career-ops#8792": "The capture server printed its full token on every start and committed each capture to the user's repo by default. Now the full token prints only on the first run, the token file is owner-only, and commits are opt-in.",
+    "career-ops-hq/career-ops#8791": "The web API no longer returns a 500 on malformed run-log steps, and a newline in a field can't add a stray heading to the saved log. Request bodies now have a 1 MiB default cap.",
+    "career-ops-hq/career-ops#8778": "A job link found outside the scanner can now be pasted on the Pipeline page and goes through the scanner's own path, with nothing fetched. Explore no longer counts postings already in the pipeline as new."
   },
   "coauthored": [
-    {"pr": "vercel-labs/agent-browser#2737", "mine": "vercel-labs/agent-browser#2549"}
+    {
+      "pr": "vercel-labs/agent-browser#2737",
+      "mine": "vercel-labs/agent-browser#2549"
+    }
   ]
 }

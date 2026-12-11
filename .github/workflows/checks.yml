@@ -38,4 +38,4 @@ jobs:
       # one (a new PR shows neutral text until its line is added); the number
       # allowed is today's count, so it can only go down.
       - name: Check for neutral rows in the contributions table
-        run: python3 scripts/contributions.py --check-neutral 5 README.md
+        run: python3 scripts/contributions.py --check-neutral 1 README.md
