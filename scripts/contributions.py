@@ -16,11 +16,15 @@ is printed and never blocks the write.
 
 usage: contributions.py LOGIN README [--check] [--fixture FILE] [--config FILE]
        contributions.py --apply-block SOURCE_README README
+       contributions.py --check-neutral N README
   --check        exit 1 if README would change, write nothing
   --fixture      answer API calls from a JSON file instead of GitHub (offline)
   --config       use this contributions.json instead of the one next to the script
   --apply-block  copy only the contributions block from SOURCE_README into
                  README, after the same guard; no network
+  --check-neutral  no network: count the rows in README's table that still show
+                 the neutral text. Any merged row with it fails; so do more than
+                 N open or co-authored rows. Exit 1 on failure, with the keys.
 Exit 2 means the guard refused the new table and nothing was written.
 Needs the gh CLI with a token (GH_TOKEN in CI) unless --fixture is given.
 """
@@ -274,6 +278,36 @@ def report(old_block, new_block):
     return sorted(lines) or ["no row changes"]
 
 
+def neutral_rows(block):
+    """Keys of rows showing the neutral text, as (merged, not_merged) sorted lists."""
+    rows, merged = parse_block(block)
+    merged = merged or set()
+    hit = [k for k, text in rows.items() if text == esc(NEUTRAL)]
+    return sorted(k for k in hit if k in merged), sorted(k for k in hit if k not in merged)
+
+
+def check_neutral(readme, allowed):
+    """Exit code: 1 if a merged row is neutral or more than `allowed` others are."""
+    with open(readme) as f:
+        block = block_of(f.read())
+    if block is None:
+        sys.exit(f"{readme} has no contributions markers")
+    try:
+        merged, other = neutral_rows(block)
+    except GuardError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    print(f"neutral rows: {len(merged)} merged, {len(other)} open (allowed {allowed})")
+    for key in other:
+        print(f"  open, no line yet: {key}")
+    for key in merged:
+        print(f"  merged, no line: {key}")
+    if merged or len(other) > allowed:
+        print("error: add a line to contributions.json for these PRs", file=sys.stderr)
+        return 1
+    return 0
+
+
 def render(readme_text, block):
     pat = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
     if not pat.search(readme_text):
@@ -333,6 +367,16 @@ def main(argv):
             del args[i:i + 2]
             return value
         return None
+
+    neutral_max = opt("--check-neutral")
+    if neutral_max is not None:
+        try:
+            limit = int(neutral_max)
+            if limit < 0:
+                raise ValueError
+        except ValueError:
+            sys.exit("--check-neutral takes a number of rows, 0 or more")
+        return check_neutral(args[0], limit)
 
     apply_src = opt("--apply-block")
     fixture = opt("--fixture")

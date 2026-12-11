@@ -275,6 +275,51 @@ class Main(unittest.TestCase):
         self.assertEqual((code, self.read()), (2, before))
 
 
+class NeutralCheck(unittest.TestCase):
+    """--check-neutral reads the README block only: no network, no config."""
+
+    def readme(self, impacts, merged):
+        prs = [{"repo": "o/r", "number": n, "title": "t", "url": f"https://github.com/o/r/pull/{n}",
+                "date": "2026-01-01T00:00:00Z", "status": "merged" if f"o/r#{n}" in merged else "open",
+                "impact": text} for n, text in impacts.items()]
+        block = c.table(prs, {"o/r": 1}, {})
+        path = os.path.join(tempfile.mkdtemp(), "README.md")
+        self.addCleanup(shutil.rmtree, os.path.dirname(path))
+        with open(path, "w") as f:
+            f.write(README_TEMPLATE.format(start=c.START, end=c.END).replace("old", block))
+        return path
+
+    def run_check(self, path, n):
+        return quiet(c.main, ["contributions.py", "--check-neutral", str(n), path])
+
+    def test_line_is_used_when_present_and_neutral_otherwise(self):
+        prs, _, _ = fixture_prs()
+        text = c.table(prs, fixture_prs()[1], {})
+        self.assertIn("Stale cache keys are dropped on reload.", text)
+        self.assertIn(c.NEUTRAL, text)
+
+    def test_passes_when_open_rows_are_within_the_allowance(self):
+        path = self.readme({1: "A real line.", 2: c.NEUTRAL, 3: c.NEUTRAL}, merged={"o/r#1"})
+        code, out, _ = self.run_check(path, 2)
+        self.assertEqual(code, 0)
+        self.assertIn("o/r#2", out)
+
+    def test_fails_above_the_allowance(self):
+        path = self.readme({1: c.NEUTRAL, 2: c.NEUTRAL, 3: c.NEUTRAL}, merged=set())
+        self.assertEqual(self.run_check(path, 2)[0], 1)
+        self.assertEqual(self.run_check(path, 3)[0], 0)
+
+    def test_a_neutral_merged_row_always_fails(self):
+        path = self.readme({1: c.NEUTRAL, 2: "A real line."}, merged={"o/r#1"})
+        code, out, _ = self.run_check(path, 99)
+        self.assertEqual(code, 1)
+        self.assertIn("merged, no line: o/r#1", out)
+
+    def test_rejects_a_bad_limit(self):
+        with self.assertRaises(SystemExit):
+            quiet(c.main, ["contributions.py", "--check-neutral", "many", "README.md"])
+
+
 class RealConfig(unittest.TestCase):
     """The live config: every PR line is written text, never a commit title."""
 
