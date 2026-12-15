@@ -17,6 +17,9 @@
     "career-ops-hq/career-ops#8793": "A new user who cloned the repo and opened the CLI saw an empty prompt, and a greeting didn't start setup. Now it does, a profile copied from the example is flagged, and setup ends by offering a first scan.",
     "career-ops-hq/career-ops#8792": "The capture server printed its full token on every start and committed each capture to the user's repo by default. Now the full token prints only on the first run, the token file is owner-only, and commits are opt-in.",
     "career-ops-hq/career-ops#8791": "The web API no longer returns a 500 on malformed run-log steps, and a newline in a field can't add a stray heading to the saved log. Request bodies now have a 1 MiB default cap.",
+    "career-ops-hq/career-ops#9240": "A CV larger than the save limit could be opened but never saved, because every save resent the old text for conflict checks. Saves now name the version they started from by its SHA-256 hash.",
+    "career-ops-hq/career-ops#9241": "Interview-prep progress the viewer could load was refused on every edit once it passed 2 MiB. The save limit now matches what the route keeps, and anything over it gets a clear 413 instead of a misleading error.",
+    "vercel-labs/agent-browser#2904": "The installer compared Chrome build folders as text, so an older build could be picked over a newer one. Versions are now compared as numbers, with a unit test for the order.",
     "career-ops-hq/career-ops#8778": "A job link found outside the scanner can now be pasted on the Pipeline page and goes through the scanner's own path, with nothing fetched. Explore no longer counts postings already in the pipeline as new."
   },
   "coauthored": [
