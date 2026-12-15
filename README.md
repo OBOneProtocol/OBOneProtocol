@@ -64,6 +64,17 @@ Small tools I designed and built end to end, each with tests and its limits writ
   <img src="https://img.shields.io/github/license/OBOneProtocol/payoffpath?style=flat" height="20" alt="payoffpath license">
   <img src="https://img.shields.io/badge/Node-22-339933?style=flat&logo=nodedotjs&logoColor=white" height="20" alt="payoffpath runtime: Node 22">
 </p>
+
+<p align="center">
+  <a href="https://github.com/OBOneProtocol/yourcall"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/project-yourcall-dark.svg">
+    <img src="assets/project-yourcall-light.svg" alt="yourcall, Public. Runs one coding-agent task and waits for a typed yes before anything that changes or costs. No countdown, no approve-all, no timeout: an idle run just waits. Ctrl+C ends the agent's whole process tree within 5 seconds. 150 tests on Node 22 and 24, zero runtime dependencies. Built with Node.js, JavaScript, node:test, Claude Code hooks, GitHub Actions." width="880">
+  </picture></a><br>
+  <sub><a href="https://github.com/OBOneProtocol/yourcall"><b>yourcall</b></a>: the Claude Code adapter is checked per version; results are in docs/SPIKE-RESULTS.md. Limits are listed in the README.</sub><br>
+  <a href="https://github.com/OBOneProtocol/yourcall/actions/workflows/test.yml"><img src="https://github.com/OBOneProtocol/yourcall/actions/workflows/test.yml/badge.svg" height="20" alt="yourcall CI status"></a>
+  <img src="https://img.shields.io/github/license/OBOneProtocol/yourcall?style=flat" height="20" alt="yourcall license">
+  <img src="https://img.shields.io/badge/Node-%3E%3D22-339933?style=flat&logo=nodedotjs&logoColor=white" height="20" alt="yourcall runtime: Node &gt;=22">
+</p>
 <!-- projects:end -->
 
 ## Upstream contributions

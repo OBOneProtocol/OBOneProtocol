@@ -64,6 +64,27 @@
                   "check": {"type": "text", "path": ".github/workflows/ci.yml", "contains": ["node-version: \"22\""]}},
       "caption": "Opens on made-up sample debts, and one control deletes everything saved. Estimates, not financial advice.",
       "caption_check": {"type": "text", "path": "README.md", "contains": ["The planner opens on invented sample debts", "One control clears everything the app saved", "This is not financial, legal or tax advice"]}
+    },
+    {
+      "slug": "yourcall",
+      "repo": "OBOneProtocol/yourcall",
+      "state": "show",
+      "license": "apache-2.0",
+      "workflow": "test.yml",
+      "value": "Runs one coding-agent task and waits for a typed yes before anything that changes or costs",
+      "proofs": [
+        {"text": "No countdown, no approve-all, no timeout: an idle run just waits",
+         "check": {"type": "text", "path": "README.md", "contains": ["There is no countdown, no \"approve all\" and no timeout"]}},
+        {"text": "Ctrl+C ends the agent's whole process tree within 5 seconds",
+         "check": {"type": "text", "path": "README.md", "contains": ["The agent's whole process tree is ended within 5 seconds"]}},
+        {"text": "{N} tests on Node 22 and 24, zero runtime dependencies",
+         "check": {"type": "count", "value": 150, "command": "npm test (node --test)", "counted": "2026-12-14"}}
+      ],
+      "tech": ["Node.js", "JavaScript", "node:test", "Claude Code hooks", "GitHub Actions"],
+      "runtime": {"label": "Node", "value": ">=22", "color": "339933", "logo": "nodedotjs",
+                  "check": {"type": "text", "path": "package.json", "contains": ["\"node\": \">=22\""]}},
+      "caption": "the Claude Code adapter is checked per version; results are in docs/SPIKE-RESULTS.md. Limits are listed in the README.",
+      "caption_check": {"type": "text", "path": "README.md", "contains": ["SPIKE-RESULTS.md", "## Limits"]}
     }
   ]
 }

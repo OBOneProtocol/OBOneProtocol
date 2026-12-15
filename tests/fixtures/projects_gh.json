@@ -17,12 +17,19 @@
       "licenseInfo": {
         "key": "mit"
       }
+    },
+    "OBOneProtocol/yourcall": {
+      "visibility": "PUBLIC",
+      "licenseInfo": {
+        "key": "apache-2.0"
+      }
     }
   },
   "counts": {
     "llmops-infra-guide": 101,
     "tierline": 55,
-    "payoffpath": 86
+    "payoffpath": 86,
+    "yourcall": 150
   },
   "files": {
     "OBOneProtocol/llmops-infra-guide:dockergen.py": "MAX_ERROR_LINES = 40\nREFUSED_PATTERNS = []\ndef check_dockerfile(text):\n",
@@ -34,6 +41,8 @@
     "OBOneProtocol/tierline:README.md": "npm run demo\n## Limits\n",
     "OBOneProtocol/payoffpath:README.md": "estimated payoff dates and total interest for each\nThe planner opens on invented sample debts\nOne control clears everything the app saved\nThis is not financial, legal or tax advice\n",
     "OBOneProtocol/payoffpath:src/NoNetwork.test.tsx": "makes no network calls through a full session\n",
-    "OBOneProtocol/payoffpath:.github/workflows/ci.yml": "node-version: \"22\"\n"
+    "OBOneProtocol/payoffpath:.github/workflows/ci.yml": "node-version: \"22\"\n",
+    "OBOneProtocol/yourcall:README.md": "There is no countdown, no \"approve all\" and no timeout.\nThe agent's whole process tree is ended within 5 seconds, or killed.\nSee docs/SPIKE-RESULTS.md.\n## Limits\n",
+    "OBOneProtocol/yourcall:package.json": "\"engines\": { \"node\": \">=22\" }\n"
   }
 }
