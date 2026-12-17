@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="224" viewBox="0 0 880 224" role="img" aria-labelledby="t">
 <style>@keyframes d{0%{stroke-dashoffset:100}62%,100%{stroke-dashoffset:0}}@keyframes e{0%{stroke-dashoffset:100}78%,100%{stroke-dashoffset:0}}@keyframes p{0%,60%{opacity:0}64%,100%{opacity:1}}@keyframes o{0%,76%{opacity:0}80%,100%{opacity:1}}.d{animation:d 6s infinite}.e{animation:e 6s infinite}.p{animation:p 6s infinite}.o{animation:o 6s infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <title id="t">payoffpath, Public. Debt payoff planner that runs in the browser: no accounts, no server, no bank connections. Compares avalanche and snowball by payoff date and total interest. Data stays in the browser; a test fails on any network call. 86 tests on Node 22; build check blocks remote URLs and trackers. Built with React 19, TypeScript, Vite, Recharts, Vitest.</title>
-<rect x=".5" y=".5" width="879" height="189" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x=".5" y=".5" width="879" height="223" rx="14" fill="#161b22" stroke="#30363d"/>
 <rect x="28" y=".5" width="824" height="3" rx="1.5" fill="#58a6ff"/>
 <text x="28" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#e6edf3">payoffpath</text>
 <rect x="780" y="24" width="72" height="24" rx="12" fill="none" stroke="#3fb950"/>
 <text x="816.0" y="40" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#3fb950">Public</text>
 <text x="28" y="70" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#9da7b3">Debt payoff planner that runs in the browser: no accounts, no server, no bank connections</text>
-<circle cx="32" cy="94" r="3.5" fill="#3fb950"/>
-<text x="46" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">Compares avalanche and snowball by payoff date and total interest</text>
-<circle cx="32" cy="116" r="3.5" fill="#e3b341"/>
-<text x="46" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">Data stays in the browser; a test fails on any network call</text>
-<circle cx="32" cy="138" r="3.5" fill="#d2a8ff"/>
-<text x="46" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">86 tests on Node 22; build check blocks remote URLs and trackers</text>
-<rect x="28.0" y="152" width="71.2" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="63.6" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">React 19</text>
-<rect x="105.2" y="152" width="85.0" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="147.7" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">TypeScript</text>
-<rect x="196.2" y="152" width="43.6" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="218.0" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Vite</text>
-<rect x="245.8" y="152" width="71.2" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="281.4" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Recharts</text>
-<rect x="323.0" y="152" width="57.4" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="351.7" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Vitest</text>
-<g transform="translate(590 78)" aria-hidden="true"><rect width="262" height="100" rx="8" fill="#0d1117" stroke="#30363d"/><path d="M14 86H250" stroke="#30363d" stroke-width="1.5"/><path class="e" d="M14 14C90 26 170 52 226 86" pathLength="100" stroke-dasharray="100" fill="none" stroke="#e3b341" stroke-width="2.5"/><path class="d" d="M14 14C84 28 140 52 186 86" pathLength="100" stroke-dasharray="100" fill="none" stroke="#58a6ff" stroke-width="2.5"/><circle class="o" cx="226" cy="86" r="5" fill="#e3b341"/><circle class="p" cx="186" cy="86" r="5" fill="#58a6ff"/><text x="128" y="22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" >highest rate</text><text x="128" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e3b341" >lowest balance</text></g>
+<circle cx="32" cy="104" r="3.5" fill="#3fb950"/>
+<text x="46" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">Compares avalanche and snowball by payoff date and total interest</text>
+<circle cx="32" cy="128" r="3.5" fill="#e3b341"/>
+<text x="46" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">Data stays in the browser; a test fails on any network call</text>
+<circle cx="32" cy="152" r="3.5" fill="#d2a8ff"/>
+<text x="46" y="156" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">86 tests on Node 22; build check blocks remote URLs and trackers</text>
+<rect x="28.0" y="176" width="71.2" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="63.6" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">React 19</text>
+<rect x="105.2" y="176" width="85.0" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="147.7" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">TypeScript</text>
+<rect x="196.2" y="176" width="43.6" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="218.0" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Vite</text>
+<rect x="245.8" y="176" width="71.2" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="281.4" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Recharts</text>
+<rect x="323.0" y="176" width="57.4" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="351.7" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Vitest</text>
+<g transform="translate(590 100)" aria-hidden="true"><rect width="262" height="100" rx="8" fill="#0d1117" stroke="#30363d"/><path d="M14 86H250" stroke="#30363d" stroke-width="1.5"/><path class="e" d="M14 12C110 16 196 40 226 86" pathLength="100" stroke-dasharray="100" fill="none" stroke="#e3b341" stroke-width="2.5"/><path class="d" d="M14 12C96 18 156 44 182 86" pathLength="100" stroke-dasharray="100" fill="none" stroke="#58a6ff" stroke-width="2.5"/><circle class="o" cx="226" cy="86" r="5" fill="#e3b341"/><circle class="p" cx="182" cy="86" r="5" fill="#58a6ff"/><text x="14" y="56" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" >highest rate</text><text x="14" y="76" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e3b341" >lowest balance</text></g>
 </svg>

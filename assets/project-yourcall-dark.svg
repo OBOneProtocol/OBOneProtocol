@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="224" viewBox="0 0 880 224" role="img" aria-labelledby="t">
 <style>@keyframes q{0%,12%{opacity:0}16%,100%{opacity:1}}@keyframes y{0%,48%{opacity:0}49%,100%{opacity:1}}@keyframes r{0%,66%{opacity:0}70%,100%{opacity:1}}@keyframes c{50%{opacity:0}}.q{animation:q 7s infinite}.y{animation:y 7s infinite}.r{animation:r 7s infinite}.c{animation:c 1s steps(1) infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <title id="t">yourcall, Public. Runs one coding-agent task and waits for a typed yes before anything that changes or costs. No countdown, no approve-all, no timeout: an idle run just waits. Ctrl+C ends the agent's whole process tree within 5 seconds. 150 tests on Node 22 and 24, zero runtime dependencies. Built with Node.js, JavaScript, node:test, Claude Code hooks, GitHub Actions.</title>
-<rect x=".5" y=".5" width="879" height="189" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x=".5" y=".5" width="879" height="223" rx="14" fill="#161b22" stroke="#30363d"/>
 <rect x="28" y=".5" width="824" height="3" rx="1.5" fill="#58a6ff"/>
 <text x="28" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#e6edf3">yourcall</text>
 <rect x="780" y="24" width="72" height="24" rx="12" fill="none" stroke="#3fb950"/>
 <text x="816.0" y="40" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#3fb950">Public</text>
 <text x="28" y="70" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#9da7b3">Runs one coding-agent task and waits for a typed yes before anything that changes or costs</text>
-<circle cx="32" cy="94" r="3.5" fill="#3fb950"/>
-<text x="46" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">No countdown, no approve-all, no timeout: an idle run just waits</text>
-<circle cx="32" cy="116" r="3.5" fill="#e3b341"/>
-<text x="46" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">Ctrl+C ends the agent's whole process tree within 5 seconds</text>
-<circle cx="32" cy="138" r="3.5" fill="#d2a8ff"/>
-<text x="46" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">150 tests on Node 22 and 24, zero runtime dependencies</text>
-<rect x="28.0" y="152" width="64.3" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="60.2" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Node.js</text>
-<rect x="98.3" y="152" width="85.0" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="140.8" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">JavaScript</text>
-<rect x="189.3" y="152" width="78.1" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="228.4" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">node:test</text>
-<rect x="273.4" y="152" width="133.3" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="340.0" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Claude Code hooks</text>
-<rect x="412.7" y="152" width="112.6" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="469.0" y="168" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">GitHub Actions</text>
-<g transform="translate(590 78)" aria-hidden="true"><rect width="262" height="100" rx="8" fill="#0d1117" stroke="#30363d"/><text x="14" y="28" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" >git push origin main</text><g class="q"><text x="14" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e3b341" >allow once?</text></g><text x="98" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e6edf3" class="y" style="animation-delay:0.00s">y</text><text x="106" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e6edf3" class="y" style="animation-delay:0.22s">e</text><text x="114" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e6edf3" class="y" style="animation-delay:0.44s">s</text><rect class="c" x="124" y="43" width="7" height="14" fill="#9da7b3"/><g class="r"><text x="14" y="82" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#3fb950" >ran once, logged</text></g></g>
+<circle cx="32" cy="104" r="3.5" fill="#3fb950"/>
+<text x="46" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">No countdown, no approve-all, no timeout: an idle run just waits</text>
+<circle cx="32" cy="128" r="3.5" fill="#e3b341"/>
+<text x="46" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">Ctrl+C ends the agent's whole process tree within 5 seconds</text>
+<circle cx="32" cy="152" r="3.5" fill="#d2a8ff"/>
+<text x="46" y="156" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e6edf3">150 tests on Node 22 and 24, zero runtime dependencies</text>
+<rect x="28.0" y="176" width="64.3" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="60.2" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Node.js</text>
+<rect x="98.3" y="176" width="85.0" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="140.8" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">JavaScript</text>
+<rect x="189.3" y="176" width="78.1" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="228.4" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">node:test</text>
+<rect x="273.4" y="176" width="133.3" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="340.0" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">Claude Code hooks</text>
+<rect x="412.7" y="176" width="112.6" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="469.0" y="192" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9da7b3">GitHub Actions</text>
+<g transform="translate(590 100)" aria-hidden="true"><rect width="262" height="100" rx="8" fill="#0d1117" stroke="#30363d"/><text x="14" y="28" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" >git push origin main</text><g class="q"><text x="14" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e3b341" >allow once?</text></g><text x="118" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e6edf3" class="y" style="animation-delay:0.00s">y</text><text x="126" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e6edf3" class="y" style="animation-delay:0.22s">e</text><text x="134" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e6edf3" class="y" style="animation-delay:0.44s">s</text><rect class="c" x="145" y="43" width="7" height="14" fill="#9da7b3"/><g class="r"><text x="14" y="82" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#3fb950" >ran once, logged</text></g></g>
 </svg>

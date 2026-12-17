@@ -37,8 +37,8 @@ from impact_card import FONT, THEMES
 HERE = os.path.dirname(os.path.abspath(__file__))
 START, END = "<!-- projects:start -->", "<!-- projects:end -->"
 ALLOWED = ("llmops-infra-guide", "tierline", "payoffpath", "yourcall")
-TAGS = {"p", "a", "picture", "source", "img", "br", "sub", "b"}
-W, H, PAD = 880, 190, 28
+TAGS = {"p", "a", "picture", "source", "img", "br", "sub", "sup", "b"}
+W, H, PAD = 880, 224, 28
 CAPS = {"value": 90, "proof": 70, "tech": 5, "name": 40}
 PLACEHOLDER = re.compile(r"\{\{[^}]*\}\}")
 SVG_NAME = re.compile(r"^project-([a-z0-9-]+)-(light|dark)\.svg$")
@@ -175,14 +175,14 @@ def svg(f, theme):
         f'<text x="{PAD}" y="70" font-family="{FONT}" font-size="14" fill="{t["muted"]}">{esc(f["value"])}</text>',
     ]
     for i, p in enumerate(f["proofs"]):
-        y = 98 + i * 22
+        y = 108 + i * 24
         out.append(f'<circle cx="{PAD + 4}" cy="{y - 4}" r="3.5" fill="{t["accents"][(i + 1) % 4]}"/>')
         out.append(f'<text x="{PAD + 18}" y="{y}" font-family="{FONT}" font-size="14" fill="{t["text"]}">{esc(p)}</text>')
     x = PAD
     for tag in f["tech"]:
         w = 6.9 * len(tag) + 16
-        out.append(f'<rect x="{x:.1f}" y="152" width="{w:.1f}" height="24" rx="12" fill="{t["bg"]}" stroke="{t["border"]}"/>')
-        out.append(f'<text x="{x + w / 2:.1f}" y="168" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{t["muted"]}">{esc(tag)}</text>')
+        out.append(f'<rect x="{x:.1f}" y="176" width="{w:.1f}" height="24" rx="12" fill="{t["bg"]}" stroke="{t["border"]}"/>')
+        out.append(f'<text x="{x + w / 2:.1f}" y="192" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{t["muted"]}">{esc(tag)}</text>')
         x += w + 6
     if x - 6 > (582 if style else W - PAD):
         raise GuardError(f"{f['name']}: tech tags run past the card")
@@ -209,7 +209,7 @@ def card_html(project, f):
         f'    <source media="(prefers-color-scheme: dark)" srcset="assets/project-{slug}-dark.svg">',
         f'    <img src="assets/project-{slug}-light.svg" alt="{esc(alt)}" width="880">',
         "  </picture></a><br>",
-        f'  <sub><a href="{url}"><b>{slug}</b></a>: {esc(project["caption"])}</sub><br>',
+        f'  <sup><a href="{url}"><b>{slug}</b></a>: {esc(project["caption"])}</sup><br>',
         f'  <a href="{url}/actions/workflows/{project["workflow"]}"><img src="{url}/actions/workflows/{project["workflow"]}/badge.svg" height="20" alt="{slug} CI status"></a>',
         f'  <img src="https://img.shields.io/github/license/{repo}?style=flat" height="20" alt="{slug} license">',
         f'  <img src="{runtime}" height="20" alt="{slug} runtime: {esc(rt["label"])} {esc(rt["value"])}">',

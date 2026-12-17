@@ -47,7 +47,7 @@ Small tools I designed and built end to end, each with tests and its limits writ
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-llmops-infra-guide-dark.svg">
     <img src="assets/project-llmops-infra-guide-light.svg" alt="llmops-infra-guide, Public. dockergen: writes a Dockerfile with a local model, and docker build decides if it worked. A failed build sends its last 40 lines back for the next attempt. Refuses risky Dockerfiles (remote ADD, --mount, custom frontends). No dependencies to run; 101 offline tests on Python 3.11 to 3.14. Built with Python, Docker, Ollama, pytest, GitHub Actions." width="880">
   </picture></a><br>
-  <sub><a href="https://github.com/OBOneProtocol/llmops-infra-guide"><b>llmops-infra-guide</b></a>: try the retry loop with no model or Docker using --replay. Limits are listed in the README.</sub><br>
+  <sup><a href="https://github.com/OBOneProtocol/llmops-infra-guide"><b>llmops-infra-guide</b></a>: try the retry loop with no model or Docker using --replay. Limits are listed in the README.</sup><br>
   <a href="https://github.com/OBOneProtocol/llmops-infra-guide/actions/workflows/tests.yml"><img src="https://github.com/OBOneProtocol/llmops-infra-guide/actions/workflows/tests.yml/badge.svg" height="20" alt="llmops-infra-guide CI status"></a>
   <img src="https://img.shields.io/github/license/OBOneProtocol/llmops-infra-guide?style=flat" height="20" alt="llmops-infra-guide license">
   <img src="https://img.shields.io/badge/Python-3.11_to_3.14-3776AB?style=flat&logo=python&logoColor=white" height="20" alt="llmops-infra-guide runtime: Python 3.11 to 3.14">
@@ -58,7 +58,7 @@ Small tools I designed and built end to end, each with tests and its limits writ
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-tierline-dark.svg">
     <img src="assets/project-tierline-light.svg" alt="tierline, Public. IT service desk: AI works the ticket, a person approves anything touching an account. Password, access and MFA changes always wait for a person. Holds injected and zero-width-disguised requests for sign-off. 57 tests on Node 22 and 24, zero dependencies. Built with Node.js, JavaScript, node:test, GitHub Actions, LLMs." width="880">
   </picture></a><br>
-  <sub><a href="https://github.com/OBOneProtocol/tierline"><b>tierline</b></a>: npm run demo seeds a made-up queue on 127.0.0.1. A prototype, with its limits in the README.</sub><br>
+  <sup><a href="https://github.com/OBOneProtocol/tierline"><b>tierline</b></a>: npm run demo seeds a made-up queue on 127.0.0.1. A prototype, with its limits in the README.</sup><br>
   <a href="https://github.com/OBOneProtocol/tierline/actions/workflows/ci.yml"><img src="https://github.com/OBOneProtocol/tierline/actions/workflows/ci.yml/badge.svg" height="20" alt="tierline CI status"></a>
   <img src="https://img.shields.io/github/license/OBOneProtocol/tierline?style=flat" height="20" alt="tierline license">
   <img src="https://img.shields.io/badge/Node-%3E%3D22-339933?style=flat&logo=nodedotjs&logoColor=white" height="20" alt="tierline runtime: Node &gt;=22">
@@ -69,7 +69,7 @@ Small tools I designed and built end to end, each with tests and its limits writ
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-payoffpath-dark.svg">
     <img src="assets/project-payoffpath-light.svg" alt="payoffpath, Public. Debt payoff planner that runs in the browser: no accounts, no server, no bank connections. Compares avalanche and snowball by payoff date and total interest. Data stays in the browser; a test fails on any network call. 86 tests on Node 22; build check blocks remote URLs and trackers. Built with React 19, TypeScript, Vite, Recharts, Vitest." width="880">
   </picture></a><br>
-  <sub><a href="https://github.com/OBOneProtocol/payoffpath"><b>payoffpath</b></a>: Opens on made-up sample debts, and one control deletes everything saved. Estimates, not financial advice.</sub><br>
+  <sup><a href="https://github.com/OBOneProtocol/payoffpath"><b>payoffpath</b></a>: Opens on made-up sample debts, and one control deletes everything saved. Estimates, not financial advice.</sup><br>
   <a href="https://github.com/OBOneProtocol/payoffpath/actions/workflows/ci.yml"><img src="https://github.com/OBOneProtocol/payoffpath/actions/workflows/ci.yml/badge.svg" height="20" alt="payoffpath CI status"></a>
   <img src="https://img.shields.io/github/license/OBOneProtocol/payoffpath?style=flat" height="20" alt="payoffpath license">
   <img src="https://img.shields.io/badge/Node-22-339933?style=flat&logo=nodedotjs&logoColor=white" height="20" alt="payoffpath runtime: Node 22">
@@ -80,7 +80,7 @@ Small tools I designed and built end to end, each with tests and its limits writ
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-yourcall-dark.svg">
     <img src="assets/project-yourcall-light.svg" alt="yourcall, Public. Runs one coding-agent task and waits for a typed yes before anything that changes or costs. No countdown, no approve-all, no timeout: an idle run just waits. Ctrl+C ends the agent's whole process tree within 5 seconds. 150 tests on Node 22 and 24, zero runtime dependencies. Built with Node.js, JavaScript, node:test, Claude Code hooks, GitHub Actions." width="880">
   </picture></a><br>
-  <sub><a href="https://github.com/OBOneProtocol/yourcall"><b>yourcall</b></a>: the Claude Code adapter is checked per version; results are in docs/SPIKE-RESULTS.md. Limits are listed in the README.</sub><br>
+  <sup><a href="https://github.com/OBOneProtocol/yourcall"><b>yourcall</b></a>: the Claude Code adapter is checked per version; results are in docs/SPIKE-RESULTS.md. Limits are listed in the README.</sup><br>
   <a href="https://github.com/OBOneProtocol/yourcall/actions/workflows/test.yml"><img src="https://github.com/OBOneProtocol/yourcall/actions/workflows/test.yml/badge.svg" height="20" alt="yourcall CI status"></a>
   <img src="https://img.shields.io/github/license/OBOneProtocol/yourcall?style=flat" height="20" alt="yourcall license">
   <img src="https://img.shields.io/badge/Node-%3E%3D22-339933?style=flat&logo=nodedotjs&logoColor=white" height="20" alt="yourcall runtime: Node &gt;=22">

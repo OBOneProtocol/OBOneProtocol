@@ -17,9 +17,9 @@ def yourcall(t):
     css = ("@keyframes q{0%,12%{opacity:0}16%,100%{opacity:1}}@keyframes y{0%,48%{opacity:0}49%,100%{opacity:1}}"
            "@keyframes r{0%,66%{opacity:0}70%,100%{opacity:1}}@keyframes c{50%{opacity:0}}"
            ".q{animation:q 7s infinite}.y{animation:y 7s infinite}.r{animation:r 7s infinite}.c{animation:c 1s steps(1) infinite}")
-    letters = "".join(_txt(98 + 8 * i, 54, ch, t["text"], f'class="y" style="animation-delay:{i * .22:.2f}s"') for i, ch in enumerate("yes"))
+    letters = "".join(_txt(118 + 8 * i, 54, ch, t["text"], f'class="y" style="animation-delay:{i * .22:.2f}s"') for i, ch in enumerate("yes"))
     return css, (_txt(14, 28, "git push origin main", a) + f'<g class="q">{_txt(14, 54, "allow once?", wait)}</g>' + letters
-                 + f'<rect class="c" x="124" y="43" width="7" height="14" fill="{t["muted"]}"/>'
+                 + f'<rect class="c" x="145" y="43" width="7" height="14" fill="{t["muted"]}"/>'
                  + f'<g class="r">{_txt(14, 82, "ran once, logged", ok)}</g>')
 
 
@@ -43,9 +43,9 @@ def payoffpath(t):
            ".d{animation:d 6s infinite}.e{animation:e 6s infinite}.p{animation:p 6s infinite}.o{animation:o 6s infinite}")
     line = lambda c, path, col: f'<path class="{c}" d="{path}" pathLength="100" stroke-dasharray="100" fill="none" stroke="{col}" stroke-width="2.5"/>'
     return css, (f'<path d="M14 86H250" stroke="{t["border"]}" stroke-width="1.5"/>'
-                 + line("e", "M14 14C90 26 170 52 226 86", wait) + line("d", "M14 14C84 28 140 52 186 86", a)
-                 + f'<circle class="o" cx="226" cy="86" r="5" fill="{wait}"/><circle class="p" cx="186" cy="86" r="5" fill="{a}"/>'
-                 + _txt(128, 22, "highest rate", a) + _txt(128, 40, "lowest balance", wait))
+                 + line("e", "M14 12C110 16 196 40 226 86", wait) + line("d", "M14 12C96 18 156 44 182 86", a)
+                 + f'<circle class="o" cx="226" cy="86" r="5" fill="{wait}"/><circle class="p" cx="182" cy="86" r="5" fill="{a}"/>'
+                 + _txt(14, 56, "highest rate", a) + _txt(14, 76, "lowest balance", wait))
 
 
 def llmops(t):
@@ -67,4 +67,4 @@ def art(slug, t):
         return "", ""
     css, body = ART[slug](t)
     return (f"<style>{css}{STILL}</style>",
-            f'<g transform="translate(590 78)" aria-hidden="true"><rect width="262" height="100" rx="8" fill="{t["bg"]}" stroke="{t["border"]}"/>{body}</g>')
+            f'<g transform="translate(590 100)" aria-hidden="true"><rect width="262" height="100" rx="8" fill="{t["bg"]}" stroke="{t["border"]}"/>{body}</g>')
