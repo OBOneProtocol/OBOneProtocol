@@ -31,8 +31,14 @@ class PlayTest(unittest.TestCase):
     def test_every_request_can_be_finished(self):
         for n in range(1, len(play.CASES) + 1):
             for pick in ("approve", "hold"):
-                self.assertIn(f"{n}-{pick}.md", self.files[f"play/{n}.md"])
+                self.assertIn(f"{n}-{pick}.md", self.files["play/gate.md" if n == 1 else f"play/{n}.md"])
                 self.assertIn("Back to my profile", self.files[f"play/{n}-{pick}.md"])
+
+    def test_every_part_has_a_page_and_is_reachable(self):
+        self.assertEqual(len(play.PARTS), 7)
+        for key, label, _, _ in play.PARTS:
+            self.assertIn(f'href="play/{key}.md"', self.block)
+            self.assertTrue(self.files[f"play/{key}.md"].startswith(f"# {label}\n"))
 
     def test_film_matches_the_decision(self):
         """Green opens only for a right approval, red for a wrong one; holding never opens."""

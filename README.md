@@ -28,22 +28,13 @@ Start here: a service desk prototype, a planner that runs in your browser, and a
 [tierline](https://github.com/OBOneProtocol/tierline) · [payoffpath demo](https://oboneprotocol.github.io/payoffpath/) · [career-ops #8378](https://github.com/career-ops-hq/career-ops/pull/8378)
 
 <!-- play:start -->
-## Your call
+## Take me apart
 
-An AI prepared this request and stopped for approval. Approve or hold it; each button opens the result. The requests are invented. The approval step is real: it's what [yourcall](https://github.com/OBOneProtocol/yourcall) and [tierline](https://github.com/OBOneProtocol/tierline) do.
+Every part of this machine is something I do. Pick a part to see the work behind it, or [take it apart by hand](https://oboneprotocol.github.io/#workshop) on my site.
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/play/machine-wait-still.png"><img src="assets/play/machine-wait.gif" alt="A holographic machine comes apart. Its gate is shut and amber, waiting for a decision." width="880"></picture><br><img src="assets/play/ask-1.svg" alt="Reset MFA for a caller who lost their phone. Account: found. Reset: drafted. Identity: not checked. The AI stops here until you decide." width="880"></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/play/machine-wait-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="assets/play/machine-wait-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="assets/play/machine-wait.gif"><img src="assets/play/machine-wait-light.gif" alt="A machine drawn in light comes apart into seven parts, then closes again." width="880"></picture></p>
 
-<p align="center"><a href="play/1-approve.md"><img src="assets/play/btn-approve.svg" alt="Approve" width="160"></a>&nbsp;&nbsp;<a href="play/1-hold.md"><img src="assets/play/btn-hold.svg" alt="Hold" width="160"></a></p>
-
-<details>
-<summary><b>Inspect what the AI found first</b></summary>
-
-- **Account:** Active. Last sign-in two hours ago, approved from the phone the caller says is lost.
-- **Reset:** Removes the enrolled phone and sends a new enrollment link.
-- **Identity:** No callback to the number on file. No confirmation from a manager.
-
-</details>
+<p align="center"><a href="play/proof.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/play/part-proof.svg"><img src="assets/play/part-proof-light.svg" alt="Proof" width="170"></picture></a> <a href="play/open-source.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/play/part-open-source.svg"><img src="assets/play/part-open-source-light.svg" alt="Open source" width="170"></picture></a> <a href="play/gate.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/play/part-gate.svg"><img src="assets/play/part-gate-light.svg" alt="Approval gate" width="170"></picture></a> <a href="play/core.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/play/part-core.svg"><img src="assets/play/part-core-light.svg" alt="AI core" width="170"></picture></a><br><a href="play/automation.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/play/part-automation.svg"><img src="assets/play/part-automation-light.svg" alt="Automation" width="170"></picture></a> <a href="play/cloud.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/play/part-cloud.svg"><img src="assets/play/part-cloud-light.svg" alt="Cloud and systems" width="170"></picture></a> <a href="play/service-desk.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/play/part-service-desk.svg"><img src="assets/play/part-service-desk-light.svg" alt="Service desk" width="170"></picture></a></p>
 <!-- play:end -->
 
 <!-- projects:start -->
