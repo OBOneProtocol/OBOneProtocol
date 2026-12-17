@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" alt="Jesse / O-B-ONE. From 4+ years on the service desk to AI automation and cloud. Tested upstream fixes, human in the lead, evidence before claims." width="880">
+    <img src="assets/header-light.svg" alt="Jesse / O-B-ONE. AI automation and cloud, built on 4+ years of enterprise service desk work. Tested upstream fixes, human in the lead, evidence before claims." width="880">
   </picture>
 </p>
 
