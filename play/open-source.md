@@ -1,8 +1,8 @@
 # Open source
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../assets/play/machine-open-source-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-open-source-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-open-source.gif"><img src="../assets/play/machine-open-source-light.gif" alt="The ring of ten coils lights up." width="880"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../assets/play/machine-open-source-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-open-source-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-open-source.gif"><img src="../assets/play/machine-open-source-light.gif" alt="The ring of eleven coils lights up." width="880"></picture></p>
 
-Ten coils, ten fixes merged into other people's projects.
+Eleven coils, eleven fixes merged into other people's projects.
 
 - [career-ops #3591](https://github.com/career-ops-hq/career-ops/pull/3591): Keep the data rules when a prompt is cut to fit
 - [career-ops #3711](https://github.com/career-ops-hq/career-ops/pull/3711): Detect project-scoped Playwright installs
@@ -14,6 +14,7 @@ Ten coils, ten fixes merged into other people's projects.
 - [conductor #1831](https://github.com/conductor-oss/conductor/pull/1831): Keep workflows alive after a dropped database connection
 - [sure #5038](https://github.com/we-promise/sure/pull/5038): Show the right logos after a key change
 - [ttt #1601](https://github.com/eugenioenko/ttt/pull/1601): Make new files follow your tab settings
+- [passenger #3188](https://github.com/Zaneris/passenger/pull/3188): Make Define Step bind the step it writes
 
 ## Pick another part
 

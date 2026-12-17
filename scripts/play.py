@@ -49,15 +49,16 @@ FIXES = [("career-ops-hq/career-ops", 3591, "Keep the data rules when a prompt i
          ("career-ops-hq/career-ops", 8793, "Make first-time setup start when it should"),
          ("conductor-oss/conductor", 1831, "Keep workflows alive after a dropped database connection"),
          ("we-promise/sure", 5038, "Show the right logos after a key change"),
-         ("eugenioenko/ttt", 1601, "Make new files follow your tab settings")]
+         ("eugenioenko/ttt", 1601, "Make new files follow your tab settings"),
+         ("Zaneris/passenger", 3188, "Make Define Step bind the step it writes")]
 # The same seven parts, in the same order, as the machine on the website.
 PARTS = [
     ("proof", "Proof", "The front ring lights up.",
      "The front ring is what people see. I show a failing test before a fix, and a passing one after.\n\n"
      "Two to read: [a timed-out test batch reported as killed](https://github.com/career-ops-hq/career-ops/pull/8378) and "
      "[a queue that survives a dropped database connection](https://github.com/conductor-oss/conductor/pull/1831)."),
-    ("open-source", "Open source", "The ring of ten coils lights up.",
-     "Ten coils, ten fixes merged into other people's projects.\n\n"
+    ("open-source", "Open source", "The ring of eleven coils lights up.",
+     "Eleven coils, eleven fixes merged into other people's projects.\n\n"
      + "\n".join(f"- [{repo.split('/')[1]} #{n}](https://github.com/{repo}/pull/{n}): {what}" for repo, n, what in FIXES)),
     ("gate", "Approval gate", "", "The AI can prepare anything. Nothing gets out until a person opens this. Try it: the requests are invented, the decision is yours."),
     ("core", "AI core", "The core lights up.",
