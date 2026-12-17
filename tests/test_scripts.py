@@ -341,7 +341,7 @@ class ImpactCard(unittest.TestCase):
         self.assertEqual(tiles[0][:2], ("4", "upstream PRs merged"))
         self.assertEqual(tiles[1][0], "3")
         self.assertEqual(tiles[2][0], "26K")  # 1200 + 300 + 25000
-        self.assertEqual(tiles[3], ("1", "fix in review", "1 authored"))
+        self.assertEqual(tiles[3], ("1", "fix in review", "open upstream"))
 
     def test_short_numbers(self):
         self.assertEqual([impact_card.short(n) for n in (999, 1000, 1500, 12345)],

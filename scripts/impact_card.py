@@ -44,12 +44,13 @@ def stats(prs, stars):
     names = [r.split("/")[1] for r in projects]
     names_line = ", ".join(names[:3]) + (f" +{len(names) - 3}" if len(names) > 3 else "")
     total_stars = sum(stars[r] for r in projects)
+    n_shared = sum(p["status"] == "coauthored" for p in merged)
+    merged_line = f"{len(merged) - n_shared} mine, {n_shared} co-authored" if n_shared else names_line or "none yet"
     n_auth = sum(p["status"] == "open" for p in pending)
     n_co = len(pending) - n_auth
-    parts = [f"{n_auth} authored"] if n_auth else []
-    parts += [f"{n_co} co-authored"] if n_co else []
+    parts = [f"{n_auth} mine", f"{n_co} co-authored"] if n_auth and n_co else ["open upstream"] if pending else []
     return [
-        (str(len(merged)), f"upstream {plural(len(merged), 'PR', 'PRs')} merged", names_line or "none yet"),
+        (str(len(merged)), f"upstream {plural(len(merged), 'PR', 'PRs')} merged", merged_line),
         (str(len(projects)), f"open-source {plural(len(projects), 'project', 'projects')}", "with my merged fixes"),
         (short(total_stars), "GitHub stars", "on those projects"),
         (str(len(pending)), f"{plural(len(pending), 'fix', 'fixes')} in review", ", ".join(parts) or "none open"),

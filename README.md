@@ -27,6 +27,25 @@ my name.
 Start here: a service desk prototype, a planner that runs in your browser, and a fix the maintainers merged.
 [tierline](https://github.com/OBOneProtocol/tierline) · [payoffpath demo](https://oboneprotocol.github.io/payoffpath/) · [career-ops #8378](https://github.com/career-ops-hq/career-ops/pull/8378)
 
+<!-- play:start -->
+## Your call
+
+An AI prepared this request and stopped for approval. Approve or hold it; each button opens the result. The requests are invented. The approval step is real: it's what [yourcall](https://github.com/OBOneProtocol/yourcall) and [tierline](https://github.com/OBOneProtocol/tierline) do.
+
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/play/machine-wait-still.png"><img src="assets/play/machine-wait.gif" alt="A holographic machine comes apart. Its gate is shut and amber, waiting for a decision." width="880"></picture><br><img src="assets/play/ask-1.svg" alt="Reset MFA for a caller who lost their phone. Account: found. Reset: drafted. Identity: not checked. The AI stops here until you decide." width="880"></p>
+
+<p align="center"><a href="play/1-approve.md"><img src="assets/play/btn-approve.svg" alt="Approve" width="160"></a>&nbsp;&nbsp;<a href="play/1-hold.md"><img src="assets/play/btn-hold.svg" alt="Hold" width="160"></a></p>
+
+<details>
+<summary><b>Inspect what the AI found first</b></summary>
+
+- **Account:** Active. Last sign-in two hours ago, approved from the phone the caller says is lost.
+- **Reset:** Removes the enrolled phone and sends a new enrollment link.
+- **Identity:** No callback to the number on file. No confirmation from a manager.
+
+</details>
+<!-- play:end -->
+
 <!-- projects:start -->
 ## Projects I built
 

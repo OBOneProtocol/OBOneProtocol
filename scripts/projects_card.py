@@ -31,6 +31,7 @@ import sys
 import xml.etree.ElementTree as ET
 from urllib.parse import quote
 
+from card_art import art
 from impact_card import FONT, THEMES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -162,6 +163,7 @@ def svg(f, theme):
     check_fit(f)
     inner = W - 2 * PAD
     chip_w = 8 * len(f["status"]) + 24
+    style, group = art(f["name"], t)
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">',
         f'<title id="t">{esc(card_text(f))}</title>',
@@ -178,12 +180,15 @@ def svg(f, theme):
         out.append(f'<text x="{PAD + 18}" y="{y}" font-family="{FONT}" font-size="14" fill="{t["text"]}">{esc(p)}</text>')
     x = PAD
     for tag in f["tech"]:
-        w = 7.4 * len(tag) + 20
+        w = 6.9 * len(tag) + 16
         out.append(f'<rect x="{x:.1f}" y="152" width="{w:.1f}" height="24" rx="12" fill="{t["bg"]}" stroke="{t["border"]}"/>')
         out.append(f'<text x="{x + w / 2:.1f}" y="168" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{t["muted"]}">{esc(tag)}</text>')
-        x += w + 8
-    if x - 8 > W - PAD:
+        x += w + 6
+    if x - 6 > (582 if style else W - PAD):
         raise GuardError(f"{f['name']}: tech tags run past the card")
+    if style:
+        out[1:1] = [style]
+        out.append(group)
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
