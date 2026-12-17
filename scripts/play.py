@@ -115,9 +115,9 @@ def button_svg(label, kind):
 def part_svg(label, t):
     """A part's name, drawn like the buttons on the website."""
     w = 240
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="60" viewBox="0 0 {w} 60" role="img" aria-labelledby="t"><title id="t">{label}</title>'
-            f'<rect x="1" y="1" width="{w - 2}" height="58" rx="7" fill="{t["bg"]}" stroke="{t["edge"]}" stroke-width="2"/>'
-            + text(w / 2, 38, label, 24, t["ink"], 600, 'text-anchor="middle"') + "</svg>\n")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="76" viewBox="0 0 {w} 76" role="img" aria-labelledby="t"><title id="t">{label}</title>'
+            f'<rect x="5" y="8" width="{w - 10}" height="60" rx="7" fill="{t["bg"]}" stroke="{t["edge"]}" stroke-width="2"/>'
+            + text(w / 2, 46, label, 23, t["ink"], 600, 'text-anchor="middle"') + "</svg>\n")
 
 
 def alt_ask(c):
