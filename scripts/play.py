@@ -67,7 +67,7 @@ PARTS = [
      "The rotor turns repeat work into something that runs the same way every time.\n\n"
      f"[llmops-infra-guide]({GH}llmops-infra-guide) is one example: a local model writes a Dockerfile, the build decides if it worked, and the errors go back for the next attempt."),
     ("cloud", "Cloud and systems", "The circuit board lights up.",
-     "The board it all runs on: Azure, AWS, Docker, Windows Server, Active Directory and networking.\n\n"
+     "The board is my systems background: Azure, AWS, Docker, Windows Server, Active Directory and networking.\n\n"
      f"[See my skills]({SITE}#skills)"),
     ("service-desk", "Service desk", "The housing lights up.",
      "The housing holds everything up: more than four years on an enterprise service desk.\n\n"
