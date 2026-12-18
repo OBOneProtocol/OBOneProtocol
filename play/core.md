@@ -1,6 +1,6 @@
 # AI core
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../assets/play/machine-core-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-core-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-core.gif"><img src="../assets/play/machine-core-light.gif" alt="The core lights up." width="880"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="../assets/play/machine-core-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-core-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-core.gif"><img src="../assets/play/machine-core-light.gif" alt="The core lights up." width="880"></picture></p>
 
 Where the legwork happens: reading, sorting, drafting, checking. I set the scope, decide what each specialist can change, and sign off on the result.
 

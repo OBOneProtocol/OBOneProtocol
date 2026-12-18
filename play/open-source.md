@@ -1,6 +1,6 @@
 # Open source
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../assets/play/machine-open-source-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-open-source-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-open-source.gif"><img src="../assets/play/machine-open-source-light.gif" alt="The ring of eleven coils lights up." width="880"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="../assets/play/machine-open-source-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-open-source-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-open-source.gif"><img src="../assets/play/machine-open-source-light.gif" alt="The ring of eleven coils lights up." width="880"></picture></p>
 
 Eleven coils, eleven fixes merged into other people's projects.
 

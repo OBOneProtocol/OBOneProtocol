@@ -1,6 +1,6 @@
 # Proof
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../assets/play/machine-proof-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-proof-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-proof.gif"><img src="../assets/play/machine-proof-light.gif" alt="The front ring lights up." width="880"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="../assets/play/machine-proof-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-proof-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-proof.gif"><img src="../assets/play/machine-proof-light.gif" alt="The front ring lights up." width="880"></picture></p>
 
 The front ring is what people see. I show a failing test before a fix, and a passing one after.
 

@@ -138,7 +138,10 @@ SCENES = {"wait": "A machine drawn in light comes apart into seven parts, then c
 
 def film(scene, base):
     dark, still, p = "(prefers-color-scheme: dark)", "(prefers-reduced-motion: reduce)", f"{base}machine-{scene}"
-    return (f'<picture><source media="{still} and {dark}" srcset="{p}-still.png"><source media="{still}" srcset="{p}-still-light.png">'
+    # With its theme set to dark, GitHub makes every source containing "prefers-color-scheme: dark" match,
+    # so the still would win over the film. Without the space GitHub leaves the still's rule alone.
+    still_dark = f"{still} and (prefers-color-scheme:dark)"
+    return (f'<picture><source media="{still_dark}" srcset="{p}-still.png"><source media="{still}" srcset="{p}-still-light.png">'
             f'<source media="{dark}" srcset="{p}.gif"><img src="{p}-light.gif" alt="{SCENES[scene]}" width="880"></picture>')
 
 

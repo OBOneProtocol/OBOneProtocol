@@ -1,6 +1,6 @@
 # Automation
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../assets/play/machine-automation-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-automation-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-automation.gif"><img src="../assets/play/machine-automation-light.gif" alt="The rotor lights up." width="880"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="../assets/play/machine-automation-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-automation-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-automation.gif"><img src="../assets/play/machine-automation-light.gif" alt="The rotor lights up." width="880"></picture></p>
 
 The rotor turns repeat work into something that runs the same way every time.
 

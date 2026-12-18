@@ -1,6 +1,6 @@
 # Service desk
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../assets/play/machine-service-desk-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-service-desk-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-service-desk.gif"><img src="../assets/play/machine-service-desk-light.gif" alt="The housing lights up." width="880"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="../assets/play/machine-service-desk-still.png"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/play/machine-service-desk-still-light.png"><source media="(prefers-color-scheme: dark)" srcset="../assets/play/machine-service-desk.gif"><img src="../assets/play/machine-service-desk-light.gif" alt="The housing lights up." width="880"></picture></p>
 
 The housing holds everything up: more than four years on an enterprise service desk.
 

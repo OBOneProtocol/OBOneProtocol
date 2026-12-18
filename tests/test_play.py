@@ -47,6 +47,13 @@ class PlayTest(unittest.TestCase):
             self.assertIn(want, self.files[f"play/{n}-approve.md"])
             self.assertIn("machine-hold.gif", self.files[f"play/{n}-hold.md"])
 
+    def test_github_dark_theme_plays_the_film(self):
+        """GitHub's dark theme forces on every source matching this text; only the film may match."""
+        for scene in play.SCENES:
+            media = re.findall(r'<source media="([^"]+)" srcset="([^"]+)"', play.film(scene, ""))
+            forced = [src for rule, src in media if "prefers-color-scheme: dark" in rule]
+            self.assertEqual(forced, [f"machine-{scene}.gif"])
+
     def test_graphics_parse_and_run_no_code(self):
         for name, body in self.files.items():
             if name.endswith(".svg"):
