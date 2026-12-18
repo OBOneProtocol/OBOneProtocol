@@ -11,6 +11,7 @@
     "career-ops-hq/career-ops#3711": "The doctor command detects project-scoped Playwright MCP installs, resolving config in precedence order.",
     "career-ops-hq/career-ops#3591": "Compressing a prompt to fit the context budget can no longer drop the rules for where user data and the tracker live, and prompt assembly works when called with no options. Regression tests cover both.",
     "we-promise/sure#5038": "Rotating the Brandfetch client ID in settings repairs every stored merchant and security logo, with no data backfill.",
+    "Zaneris/passenger#3188": "Define Step now writes a definition that binds its own step, even when the text ends in $ or starts with ^. Before, Reqnroll could read it the wrong way and leave the step undefined. Tests cover all four snippet styles.",
     "eugenioenko/ttt#1601": "New untitled files follow the editor's insertSpaces and tabSize settings, checked against the built binary.",
     "vercel-labs/agent-browser#2737": "frame \"#selector\" resolves cross-origin iframes, covered by an end-to-end test in real Chrome.",
     "conductor-oss/conductor#1831": "The MySQL queue keeps its unack sweep scheduled after a failed run, so a dropped DB connection no longer strands workflows until restart.",
